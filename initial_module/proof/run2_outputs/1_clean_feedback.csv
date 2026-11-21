@@ -1,0 +1,20 @@
+id,source,text
+F101,app_store,Exporting a PDF now takes several minutes. Very slow
+F102,survey,PDF export is painfully slow for big reports
+F103,support_ticket,The PDF download takes forever to start
+F104,app_store,PDF export performance is terrible since last week. So slow
+F105,survey,Waiting ages for every PDF export to finish
+F106,support_ticket,Our SSO sign-in fails again for half the team
+F107,app_store,Still cannot log in with single sign-on. Login keeps failing
+F108,survey,SSO login error every morning. I have to try three times
+F109,support_ticket,Login through Okta SSO fails with an invalid session message
+F110,app_store,SSO login broken again after the weekend
+F111,support_ticket,Revenue on the dashboard is wrong again this month
+F112,survey,The revenue figures do not match our accounting numbers
+F113,support_ticket,Wrong revenue totals on the finance dashboard
+F114,app_store,Revenue chart is incorrect. Numbers are off by thousands
+F115,survey,Dark mode would be great for working at night
+F116,app_store,Please add a dark theme option
+F117,survey,Still waiting for a dark mode setting
+F118,app_store,Nice update to the icons
+F119,survey,Can we get a calendar integration someday

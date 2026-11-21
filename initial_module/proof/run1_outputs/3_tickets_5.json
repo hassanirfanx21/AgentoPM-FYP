@@ -1,0 +1,111 @@
+{
+  "epic": "Accurate Revenue Reporting",
+  "theme": "Revenue Numbers Display Incorrectly",
+  "stories": [
+    {
+      "title": "Align Dashboard Totals with Finance Source",
+      "as_a": "Product Manager",
+      "i_want": "the dashboard to pull revenue totals from the finance data source",
+      "so_that": "displayed numbers match invoices and finance reports",
+      "acceptance_criteria": [
+        {
+          "given": "the finance data source contains a validated revenue total for the selected month",
+          "when": "a user opens the dashboard revenue summary",
+          "then": "the displayed total equals the finance source total"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 6,
+      "story_points": 3,
+      "source_feedback": [
+        "F34",
+        "F35"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Correct Historical Revenue Views",
+      "as_a": "Finance Analyst",
+      "i_want": "the dashboard to show accurate revenue numbers for past quarters",
+      "so_that": "comparisons with finance reports are reliable",
+      "acceptance_criteria": [
+        {
+          "given": "the finance system has recorded revenue for Q4 2023",
+          "when": "a user selects Q4 2023 on the dashboard",
+          "then": "the revenue total and chart match the finance report for Q4 2023"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 6,
+      "story_points": 3,
+      "source_feedback": [
+        "F36"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Eliminate Duplicate Charge Entries",
+      "as_a": "Customer",
+      "i_want": "the revenue chart to count each charge only once",
+      "so_that": "my total revenue is not overstated",
+      "acceptance_criteria": [
+        {
+          "given": "a card was charged once during the period",
+          "when": "the revenue chart aggregates charges",
+          "then": "the charge appears only once in the total"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 5,
+      "story_points": 2,
+      "source_feedback": [
+        "F37"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Alert on Data Mismatch",
+      "as_a": "Data Integrity Engineer",
+      "i_want": "the system to generate alerts when displayed revenue differs from source data",
+      "so_that": "issues can be investigated before users notice them",
+      "acceptance_criteria": [
+        {
+          "given": "the dashboard calculation produces a total that differs by more than 0.5% from the finance source",
+          "when": "the page renders",
+          "then": "an alert is sent to the data integrity monitoring channel"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 6,
+      "story_points": 3,
+      "source_feedback": [
+        "F34",
+        "F35",
+        "F36",
+        "F37"
+      ],
+      "lint_issues": []
+    }
+  ],
+  "total_points": 11
+}

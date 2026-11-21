@@ -1,0 +1,71 @@
+# ============================================================
+# AgentoPM — Git Ignore
+# ============================================================
+
+# --- Environment & Secrets (CRITICAL — never commit) ---
+.env
+.env.local
+.env.production
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# --- Virtual Environment ---
+venv/
+.venv/
+env/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Data (local storage, not for git) ---
+data/
+*.db
+*.sqlite3
+
+# --- Docker ---
+postgres_data/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Test & Coverage ---
+htmlcov/
+.coverage
+.pytest_cache/
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Node & Frontend ---
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+frontend/out/
+build/
+.vercel
+*.tsbuildinfo
+
+# --- Local UI smoke-test data (created by .claude/launch.json workflow) ---
+.claude/ui_data/
+
+# --- Evaluation: raw dataset + large run outputs stay out of git ---
+evaluation/data/raw/
+evaluation/results/runs/

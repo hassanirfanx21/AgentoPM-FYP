@@ -1,0 +1,111 @@
+{
+  "epic": "Stabilize SSO authentication flow to prevent login failures and improve user experience.",
+  "theme": "SSO Login Failure",
+  "stories": [
+    {
+      "title": "First\u2011try SSO success",
+      "as_a": "end user",
+      "i_want": "my SSO login to succeed on the first attempt",
+      "so_that": "I can access the application without repeated retries",
+      "acceptance_criteria": [
+        {
+          "given": "the user initiates an SSO login via Okta",
+          "when": "the authentication request is processed",
+          "then": "the login succeeds on the first attempt in at least 99.5% of cases"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 6,
+      "story_points": 3,
+      "source_feedback": [
+        "F108",
+        "F110"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Clear error messaging",
+      "as_a": "support engineer",
+      "i_want": "specific error messages for SSO failures",
+      "so_that": "I can quickly diagnose and guide users",
+      "acceptance_criteria": [
+        {
+          "given": "an SSO login fails",
+          "when": "the system returns an error",
+          "then": "the message includes the failure reason (e.g., token expired, session invalid) instead of a generic \"invalid session\""
+        }
+      ],
+      "rubric": {
+        "criteria": 1,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 4,
+      "story_points": 1,
+      "source_feedback": [
+        "F109",
+        "F107"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Automated retry on transient SSO failures",
+      "as_a": "system",
+      "i_want": "to automatically retry a failed SSO request once",
+      "so_that": "users experience a seamless login without manual retries",
+      "acceptance_criteria": [
+        {
+          "given": "an SSO login attempt fails due to a transient error",
+          "when": "the system detects the failure",
+          "then": "it automatically retries the authentication once and succeeds if the second attempt is valid"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 2,
+        "dependencies": 2,
+        "new_tech": 2
+      },
+      "rubric_sum": 8,
+      "story_points": 5,
+      "source_feedback": [
+        "F106",
+        "F108"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Diagnostic logging for SSO failures",
+      "as_a": "devops engineer",
+      "i_want": "detailed logs for each SSO failure event",
+      "so_that": "we can analyze patterns and root causes",
+      "acceptance_criteria": [
+        {
+          "given": "an SSO login fails",
+          "when": "the failure is recorded",
+          "then": "the log includes timestamp, user ID, error code, and upstream service response"
+        }
+      ],
+      "rubric": {
+        "criteria": 1,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 4,
+      "story_points": 1,
+      "source_feedback": [
+        "F106",
+        "F107"
+      ],
+      "lint_issues": []
+    }
+  ],
+  "total_points": 10
+}

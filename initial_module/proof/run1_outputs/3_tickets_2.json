@@ -1,0 +1,111 @@
+{
+  "epic": "SSO Reliability and Session Management",
+  "theme": "SSO Login Fails Frequently",
+  "stories": [
+    {
+      "title": "Extend SSO session timeout",
+      "as_a": "user",
+      "i_want": "my SSO session to stay active for the full workday",
+      "so_that": "I am not logged out after a few minutes and can continue working uninterrupted",
+      "acceptance_criteria": [
+        {
+          "given": "the user has successfully logged in via SSO",
+          "when": "the user remains active for up to 8 hours",
+          "then": "the session remains valid and the user is not forced to re\u2011authenticate"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 6,
+      "story_points": 3,
+      "source_feedback": [
+        "F15",
+        "F13"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Handle morning login surge",
+      "as_a": "user",
+      "i_want": "SAML/Okta authentication to succeed on first attempt each morning",
+      "so_that": "I can start my workday without repeated login prompts",
+      "acceptance_criteria": [
+        {
+          "given": "the user attempts SSO login during the first hour of the workday",
+          "when": "the authentication request reaches the IdP",
+          "then": "the system returns a successful authentication response without an 'invalid session' error"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 2,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 7,
+      "story_points": 3,
+      "source_feedback": [
+        "F11",
+        "F9"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Provide clear error messaging for SSO failures",
+      "as_a": "support engineer",
+      "i_want": "specific error codes and messages when SSO login fails",
+      "so_that": "I can quickly diagnose whether the issue is session expiration, token mismatch, or IdP connectivity",
+      "acceptance_criteria": [
+        {
+          "given": "an SSO login attempt fails",
+          "when": "the failure is detected",
+          "then": "the user sees an error page that displays a standardized error code and a human\u2011readable description"
+        }
+      ],
+      "rubric": {
+        "criteria": 1,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 4,
+      "story_points": 1,
+      "source_feedback": [
+        "F13",
+        "F10"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Log detailed SSO failure events",
+      "as_a": "operations team",
+      "i_want": "automatic logging of SSO failure details",
+      "so_that": "we can monitor, alert, and investigate issues within minutes",
+      "acceptance_criteria": [
+        {
+          "given": "an SSO authentication attempt fails",
+          "when": "the failure occurs",
+          "then": "the system records the user ID, timestamp, error code, and IdP response in the central log within 5 minutes"
+        }
+      ],
+      "rubric": {
+        "criteria": 1,
+        "unknowns": 1,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 5,
+      "story_points": 2,
+      "source_feedback": [
+        "F12",
+        "F14"
+      ],
+      "lint_issues": []
+    }
+  ],
+  "total_points": 9
+}

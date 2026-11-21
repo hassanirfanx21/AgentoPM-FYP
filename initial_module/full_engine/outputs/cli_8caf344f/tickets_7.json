@@ -1,0 +1,103 @@
+{
+  "id": null,
+  "cluster_id": 7,
+  "prd_id": null,
+  "epic_summary": "Improve Dashboard Data Accuracy and Visibility",
+  "epic_description": "Add data\u2011freshness indicators, implement an hourly reconciliation job, and introduce a validation layer that warns users of out\u2011of\u2011range discrepancies, ensuring dashboard revenue metrics match source data.",
+  "epic_priority": "High",
+  "epic_labels": [
+    "frontend",
+    "backend",
+    "analytics"
+  ],
+  "source_feedback_ids": [
+    80,
+    82,
+    83,
+    85,
+    87,
+    90
+  ],
+  "stories": [
+    {
+      "summary": "Display data\u2011freshness timestamp on each dashboard widget",
+      "user_story": "As a Product Analyst, I want to see the last refresh time on each dashboard widget, so that I can know if the displayed data is current",
+      "acceptance_criteria": [
+        "Given a dashboard widget loads, When the widget renders, Then a timestamp showing the view's last refresh time is displayed",
+        "Given the view refresh timestamp is older than the configured freshness threshold, When the widget renders, Then the timestamp is highlighted in red to indicate staleness"
+      ],
+      "labels": [
+        "frontend",
+        "backend",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        83,
+        85,
+        80
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 1,
+      "system_dependencies": 2,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Adds a timestamp UI element in the Dashboard Service and reads the materialized\u2011view refresh time from the Analytics Engine, a simple conditional highlight.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Create hourly reconciliation job to compare materialized views with raw source data",
+      "user_story": "As a Data Engineer, I want an hourly job that reconciles aggregated view results against sampled raw records, so that data drift is detected early",
+      "acceptance_criteria": [
+        "Given the reconciliation job runs hourly, When a sampled raw record total differs from the materialized view total beyond the configurable delta, Then a detailed log entry is created",
+        "Given a discrepancy is logged, When the log entry is created, Then an alert is sent to the monitoring channel for investigation"
+      ],
+      "labels": [
+        "backend",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        82,
+        90,
+        87
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 2,
+      "system_dependencies": 3,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Implements an hourly Celery job that reads raw tables and materialized views from the Analytics Engine, logs discrepancies and triggers the Alerting & Notification Service.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Add validation layer with warning badge for out\u2011of\u2011range widget data",
+      "user_story": "As a Dashboard User, I want a warning badge on widgets when data differences exceed thresholds, so that I am immediately aware of potential inaccuracies",
+      "acceptance_criteria": [
+        "Given a widget is about to render, When the validation layer detects a delta greater than the configured threshold, Then a warning badge is displayed on the widget",
+        "Given the delta is within acceptable limits, When the widget renders, Then no warning badge is shown"
+      ],
+      "labels": [
+        "frontend",
+        "backend",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        83,
+        85,
+        80
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 1,
+      "system_dependencies": 2,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Extends the Dashboard Service with a validation layer that checks widget data against thresholds from the Analytics Engine and conditionally shows a warning badge.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    }
+  ]
+}

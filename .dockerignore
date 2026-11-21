@@ -1,0 +1,19 @@
+# Never bake secrets, local databases or dev environments into an image.
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+venv/
+.venv/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+data/
+frontend/node_modules/
+frontend/.next/
+tests/sample_data/
+*.db
+*.sqlite3
+.claude/
+CLAUDE_CODE_CONTEXT.md

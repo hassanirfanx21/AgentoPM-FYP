@@ -1,0 +1,15 @@
+$ python -m initial_module.check_memory
+stored precedents in sandbox: 5
+  - SSO Authentication Reliability Issues | APPROVED | run cli_8caf344f | project demo_workspace | reason: Approved during Stage 4 review
+  - PDF Export Failure | APPROVED | run cli_8caf344f | project demo_workspace | reason: Approved during Stage 4 review
+  - Inaccurate Dashboard Revenue Data | REJECTED | run cli_8caf344f | project demo_workspace | reason: Already fixed in release 4.2, waiting for rollout
+  - Dashboard Load Performance | DEFERRED | run cli_8caf344f | project demo_workspace | reason: Deferred by PM during Stage 4 review
+  - Mobile App Crashing on Dashboard | APPROVED | run cli_8caf344f | project demo_workspace | reason: Approved during Stage 4 review
+vector gate (threshold 0.65), best stored match per theme:
+  SSO Authentication Reliability Issues    best: SSO Authentication Reliability Issues (APPROVED) cos=0.81  PASS -> goes to LLM verifier
+  PDF Export Failure                       best: PDF Export Failure (APPROVED) cos=0.78  PASS -> goes to LLM verifier
+  Inaccurate Dashboard Revenue Data        best: Inaccurate Dashboard Revenue Data (REJECTED) cos=0.82  PASS -> goes to LLM verifier
+  Dashboard Load Performance               best: Dashboard Load Performance (DEFERRED) cos=0.79  PASS -> goes to LLM verifier
+  Mobile App Crashing on Dashboard         best: Mobile App Crashing on Dashboard (APPROVED) cos=0.85  PASS -> goes to LLM verifier
+  Add Dark Mode Option                     best: Dashboard Load Performance (DEFERRED) cos=0.10  below threshold, no alert
+Gate 2 (LLM same-root-cause check) is not run here; it needs GROQ_API_KEY and quota.

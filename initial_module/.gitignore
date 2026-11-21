@@ -1,0 +1,6 @@
+# Files the mini pipeline writes on every run (recreated on every machine)
+/outputs/
+/memory/
+__pycache__/
+# Sandbox database of the full-engine wrapper
+full_engine/.state/

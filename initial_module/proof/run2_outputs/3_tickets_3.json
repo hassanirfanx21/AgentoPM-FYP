@@ -1,0 +1,111 @@
+{
+  "epic": "Improve PDF Export Performance",
+  "theme": "PDF Export Slow Performance",
+  "stories": [
+    {
+      "title": "Accelerate PDF generation for small reports",
+      "as_a": "user generating a small report",
+      "i_want": "the PDF to be ready quickly",
+      "so_that": "I can download and share the report without waiting minutes",
+      "acceptance_criteria": [
+        {
+          "given": "a report smaller than 10\u202fMB is requested for PDF export",
+          "when": "the user initiates the export",
+          "then": "the PDF is generated and available for download within 30 seconds"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 5,
+      "story_points": 2,
+      "source_feedback": [
+        "F101",
+        "F102"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Maintain acceptable performance for large reports",
+      "as_a": "user exporting a large report",
+      "i_want": "the PDF to finish within a reasonable time",
+      "so_that": "my workflow is not blocked by long waits",
+      "acceptance_criteria": [
+        {
+          "given": "a report up to 50\u202fMB is requested for PDF export",
+          "when": "the export process starts",
+          "then": "the PDF is generated and downloadable within 2 minutes"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 2,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 6,
+      "story_points": 3,
+      "source_feedback": [
+        "F102",
+        "F105"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Provide real\u2011time progress feedback",
+      "as_a": "user waiting for a PDF export",
+      "i_want": "to see a progress indicator",
+      "so_that": "I know the export is ongoing and can estimate remaining time",
+      "acceptance_criteria": [
+        {
+          "given": "a PDF export has been initiated",
+          "when": "the generation process is underway",
+          "then": "a progress bar or percentage updates visible to the user until completion"
+        }
+      ],
+      "rubric": {
+        "criteria": 1,
+        "unknowns": 1,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 5,
+      "story_points": 2,
+      "source_feedback": [
+        "F103",
+        "F104"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Instrument export latency monitoring",
+      "as_a": "product manager",
+      "i_want": "to capture start\u2011to\u2011finish times for each PDF export",
+      "so_that": "we can track performance trends and verify improvements",
+      "acceptance_criteria": [
+        {
+          "given": "any PDF export request is processed",
+          "when": "the export completes (success or failure)",
+          "then": "the system logs the total duration and associates it with the request ID"
+        }
+      ],
+      "rubric": {
+        "criteria": 1,
+        "unknowns": 1,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 5,
+      "story_points": 2,
+      "source_feedback": [
+        "F104",
+        "F105"
+      ],
+      "lint_issues": []
+    }
+  ],
+  "total_points": 9
+}

@@ -1,0 +1,135 @@
+{
+  "id": null,
+  "cluster_id": 3,
+  "prd_id": null,
+  "epic_summary": "Stabilize and Accelerate PDF Export",
+  "epic_description": "Replace the legacy wkhtmltopdf renderer with a headless\u2011Chromium pipeline, add robustness (retry, timeout), UI feedback, and performance optimizations to ensure reliable, fast PDF exports for all users.",
+  "epic_priority": "High",
+  "epic_labels": [
+    "frontend",
+    "backend",
+    "export",
+    "performance"
+  ],
+  "source_feedback_ids": [
+    24,
+    15,
+    6,
+    5,
+    1,
+    22,
+    29,
+    28,
+    34,
+    35
+  ],
+  "stories": [
+    {
+      "summary": "Migrate Export Service to headless\u2011Chromium rendering",
+      "user_story": "As a data analyst, I want the Export Service to generate PDFs using headless\u2011Chromium, so that exports no longer crash or produce corrupted files.",
+      "acceptance_criteria": [
+        "Given a dashboard view, When the user clicks Export PDF, Then the service renders the PDF with Chromium and returns a signed S3 URL without error",
+        "Given a large report, When the rendering job exceeds the previous failure threshold, Then the job fails gracefully with a clear error message"
+      ],
+      "labels": [
+        "backend",
+        "export",
+        "points:5"
+      ],
+      "dependency_notes": "Foundational work for subsequent reliability and UI improvements",
+      "source_feedback_ids": [
+        24,
+        15,
+        6,
+        5,
+        1,
+        22
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 2,
+      "system_dependencies": 3,
+      "unfamiliar_tech": 2,
+      "rubric_reasoning": "Migrating rendering swaps wkhtmltopdf for headless\u2011Chromium, affecting Export Service, S3 storage and the Analytics Engine data source.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Add retry and timeout handling to Export Service workers",
+      "user_story": "As a power user, I want the export workers to automatically retry transient failures and abort hung renders, so that I receive a result faster and without endless waiting.",
+      "acceptance_criteria": [
+        "Given a render job that times out, When the timeout limit is reached, Then the job is cancelled and retried up to three times",
+        "Given a transient network error, When the worker detects the error, Then it retries the render and logs the attempt"
+      ],
+      "labels": [
+        "backend",
+        "points:5"
+      ],
+      "dependency_notes": "Requires Chromium migration (Story 1) to be in place",
+      "source_feedback_ids": [
+        1,
+        15
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 1,
+      "system_dependencies": 2,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Adding retry/timeout logic modifies Export Service Celery workers and uses the existing Celery task queue.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Implement UI progress indicator and error feedback for PDF export",
+      "user_story": "As a dashboard user, I want a visible progress bar and clear error messages during PDF export, so that I know the operation status and can retry if needed.",
+      "acceptance_criteria": [
+        "Given the Export button is clicked, When the render starts, Then a progress indicator appears and updates until completion",
+        "Given the render fails, When the error is returned, Then a user\u2011friendly error toast is shown and the Export button is re\u2011enabled"
+      ],
+      "labels": [
+        "frontend",
+        "points:3"
+      ],
+      "dependency_notes": "Depends on successful backend rendering (Story 1) and retry logic (Story 2)",
+      "source_feedback_ids": [
+        22
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 1,
+      "system_dependencies": 1,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Implementing progress UI and error toast only changes the web frontend React code.",
+      "story_points": 3,
+      "derived_days": 1.5,
+      "time_estimate": "3 Story Points (Est. 1.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Optimize PDF generation performance for large reports",
+      "user_story": "As a senior analyst, I want PDF exports to complete within a few seconds even for large dashboards, so that I do not abandon the operation.",
+      "acceptance_criteria": [
+        "Given a dashboard with >100 widgets, When the export is requested, Then the PDF is generated in under 30 seconds on average",
+        "Given repeated exports of the same dashboard, When caching is applicable, Then subsequent renders use cached assets to reduce processing time"
+      ],
+      "labels": [
+        "backend",
+        "performance",
+        "points:5"
+      ],
+      "dependency_notes": "Builds on Chromium renderer (Story 1) and may require additional worker scaling",
+      "source_feedback_ids": [
+        29,
+        28,
+        34,
+        35
+      ],
+      "ac_complexity": 3,
+      "technical_unknowns": 2,
+      "system_dependencies": 3,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Performance optimizations add caching logic in Export Service, involve Redis cache, S3 storage and may read from Analytics Engine, impacting three modules.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    }
+  ]
+}

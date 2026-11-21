@@ -1,0 +1,111 @@
+{
+  "epic": "Dashboard Performance Optimization",
+  "theme": "Dashboard Loads Extremely Slowly",
+  "stories": [
+    {
+      "title": "Skeleton UI Fast Load",
+      "as_a": "user",
+      "i_want": "the dashboard to display a lightweight skeleton layout immediately",
+      "so_that": "I can see that the page is loading and start interacting with visible elements quickly",
+      "acceptance_criteria": [
+        {
+          "given": "the user navigates to the analytics dashboard",
+          "when": "the page request is received",
+          "then": "a skeleton UI with placeholders for all widgets is rendered within 2 seconds"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 5,
+      "story_points": 2,
+      "source_feedback": [
+        "F16",
+        "F19"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Lazy Load Non\u2011Critical Widgets",
+      "as_a": "user",
+      "i_want": "charts that are not immediately needed to load after the primary view",
+      "so_that": "the initial load time stays low while still eventually showing all data",
+      "acceptance_criteria": [
+        {
+          "given": "the primary widgets are fully rendered",
+          "when": "the user scrolls to a secondary widget",
+          "then": "the widget loads within 1 second of becoming visible"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 6,
+      "story_points": 3,
+      "source_feedback": [
+        "F20",
+        "F22"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Backend Query Optimization for 15k Events",
+      "as_a": "system",
+      "i_want": "to retrieve and aggregate event data for the dashboard in under 5 seconds",
+      "so_that": "frontend rendering can complete within the overall 10\u2011second target",
+      "acceptance_criteria": [
+        {
+          "given": "the dashboard requests event data for the current month (\u224815,000 events)",
+          "when": "the backend processes the request",
+          "then": "the response is returned in \u22645 seconds"
+        }
+      ],
+      "rubric": {
+        "criteria": 3,
+        "unknowns": 2,
+        "dependencies": 2,
+        "new_tech": 2
+      },
+      "rubric_sum": 9,
+      "story_points": 5,
+      "source_feedback": [
+        "F17",
+        "F21"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Performance Monitoring Endpoint",
+      "as_a": "product manager",
+      "i_want": "an API that reports per\u2011widget load times",
+      "so_that": "we can track improvements and detect regressions",
+      "acceptance_criteria": [
+        {
+          "given": "a dashboard load completes",
+          "when": "the monitoring endpoint is queried",
+          "then": "it returns JSON with timestamps for each widget's render start and end"
+        }
+      ],
+      "rubric": {
+        "criteria": 1,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 4,
+      "story_points": 1,
+      "source_feedback": [
+        "F18",
+        "F21"
+      ],
+      "lint_issues": []
+    }
+  ],
+  "total_points": 11
+}

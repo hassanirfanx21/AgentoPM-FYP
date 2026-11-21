@@ -1,0 +1,5 @@
+rank,theme,mentions,problem_type,usage_feature,usage_events,usage_label,reach,impact,confidence,effort,priority,keywords
+1,SSO Login Failure,5,login failure,SSO Login,9200,URGENT_FIX,10.0,9,0.8,6,8.0,login; sso; sso login; fails
+2,Revenue Dashboard Wrong Data,4,wrong data,Revenue Report,8000,KEEP,8.0,8,0.77,5,7.34,revenue; wrong; numbers; dashboard
+3,PDF Export Slow Performance,5,slow performance,PDF Export,4200,REDESIGN_OR_CUT,10.0,6,0.82,5,7.04,pdf; export; slow; pdf export
+4,Dark Mode Feature Request,3,feature request,,,LOW_PRIORITY_UNVERIFIED,6.0,3,0.48,3,4.76,dark; mode; dark mode; working night

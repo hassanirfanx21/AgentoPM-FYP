@@ -1,0 +1,130 @@
+{
+  "id": null,
+  "cluster_id": 2,
+  "prd_id": null,
+  "epic_summary": "Improve Dashboard Load Performance",
+  "epic_description": "Optimize the dashboard service to reduce initial load latency and widget rendering time by adding server\u2011side pre\u2011fetch, parallelizing widget API calls, introducing a Redis session cache, and adjusting materialized\u2011view refresh timing.",
+  "epic_priority": "High",
+  "epic_labels": [
+    "frontend",
+    "backend",
+    "analytics",
+    "performance"
+  ],
+  "source_feedback_ids": [
+    69,
+    73,
+    79,
+    71,
+    76,
+    77,
+    66,
+    70
+  ],
+  "stories": [
+    {
+      "summary": "Pre-fetch widget data during user authentication",
+      "user_story": "As a logged-in user, I want the dashboard data to be prepared during login, so that the dashboard appears instantly after navigation.",
+      "acceptance_criteria": [
+        "Given a user successfully authenticates, When the authentication flow completes, Then widget data is cached for the session and ready for the dashboard UI",
+        "Given a user opens the dashboard, When the UI renders, Then all widget data is displayed without additional loading delay"
+      ],
+      "labels": [
+        "backend",
+        "auth",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        69,
+        73,
+        66,
+        70
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 1,
+      "system_dependencies": 3,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Touches Auth & SSO Service, Dashboard Service and Redis cache to pre\u2011fetch widget data after login.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Parallelize backend widget API calls and aggregate results",
+      "user_story": "As a dashboard user, I want widget data fetched in parallel and aggregated into a single response, so that the dashboard receives the combined payload within the defined target response time.",
+      "acceptance_criteria": [
+        "Given the dashboard service receives a request for a multi\u2011widget view, When it initiates parallel API calls, Then it aggregates the responses and returns a single payload within the target response time",
+        "Given a widget API call fails, When aggregation occurs, Then the service returns partial data with error flags for the failed widgets and logs the failure"
+      ],
+      "labels": [
+        "backend",
+        "points:5"
+      ],
+      "dependency_notes": "Prerequisite: pre-fetch infrastructure from story 1",
+      "source_feedback_ids": [
+        79,
+        71
+      ],
+      "ac_complexity": 3,
+      "technical_unknowns": 2,
+      "system_dependencies": 2,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Modifies Dashboard Service to call multiple widget APIs (Analytics Engine) in parallel, aggregate results and handle partial failures.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Introduce Redis session cache for widget query results",
+      "user_story": "As a session user, I want widget query results stored in Redis with a session TTL, so that subsequent requests for the same widget within the same session retrieve the cached data instead of invoking the backend.",
+      "acceptance_criteria": [
+        "Given a widget query is executed, When the result is stored in Redis with the session TTL, Then subsequent requests for the same widget within that session retrieve the data from the cache",
+        "Given the Redis cache contains the widget result, When the dashboard loads, Then the overall load time is measured to be below the defined threshold"
+      ],
+      "labels": [
+        "backend",
+        "cache",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        77
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 1,
+      "system_dependencies": 3,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Adds Redis session cache for widget query results used by Dashboard Service within a user session.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Shift materialized-view refresh to pre-peak window",
+      "user_story": "As a dashboard user, I want the materialized view refreshed in a pre\u2011peak window, so that the refreshed data is available before 8\u202fAM and dashboard load times during peak hours meet the SLA.",
+      "acceptance_criteria": [
+        "Given the materialized\u2011view job schedule is updated, When the job runs in the early morning window, Then refreshed data is available before 8\u202fAM",
+        "Given the new schedule is active, When users log in during peak hours, Then dashboard load times satisfy the target SLA"
+      ],
+      "labels": [
+        "backend",
+        "ops",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        76,
+        73
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 1,
+      "system_dependencies": 2,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Adjusts the Analytics Engine\u2019s materialized\u2011view refresh Celery job to run in an early\u2011morning window, improving data freshness for Dashboard Service.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    }
+  ]
+}

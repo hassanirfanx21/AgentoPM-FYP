@@ -1,0 +1,109 @@
+{
+  "epic": "Mobile App Crash Stabilization",
+  "theme": "Mobile App Crashes on Use",
+  "stories": [
+    {
+      "title": "Prevent crash on app launch and login",
+      "as_a": "mobile user",
+      "i_want": "the app to open and stay active after I log in",
+      "so_that": "I can start using the product without interruption",
+      "acceptance_criteria": [
+        {
+          "given": "the user has installed the latest version of the app on iOS or Android",
+          "when": "the user opens the app and completes login",
+          "then": "the app remains on the home screen without crashing"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 5,
+      "story_points": 2,
+      "source_feedback": [
+        "F25"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Stabilize dashboard navigation and scrolling",
+      "as_a": "mobile user",
+      "i_want": "to open and scroll the dashboard without the app crashing",
+      "so_that": "I can view my data and insights on the go",
+      "acceptance_criteria": [
+        {
+          "given": "the user is on the dashboard screen",
+          "when": "the user scrolls vertically or horizontally",
+          "then": "the app does not crash and continues to display dashboard content"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 5,
+      "story_points": 2,
+      "source_feedback": [
+        "F23",
+        "F26"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Ensure reports tab stability",
+      "as_a": "mobile user",
+      "i_want": "to switch to the reports tab without the app crashing",
+      "so_that": "I can access detailed reports reliably",
+      "acceptance_criteria": [
+        {
+          "given": "the user is logged in and on any screen",
+          "when": "the user taps the reports tab",
+          "then": "the reports screen loads and remains responsive without crashing"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 5,
+      "story_points": 2,
+      "source_feedback": [
+        "F27",
+        "F24"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Verify stability after latest update",
+      "as_a": "QA engineer",
+      "i_want": "to run regression tests on the updated app version",
+      "so_that": "we can confirm that the recent update no longer causes crashes",
+      "acceptance_criteria": [
+        {
+          "given": "the latest app build is installed on test devices",
+          "when": "the test suite executes launch, login, dashboard scroll, and reports navigation scenarios",
+          "then": "no crash events are recorded in the logs"
+        }
+      ],
+      "rubric": {
+        "criteria": 3,
+        "unknowns": 1,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 7,
+      "story_points": 3,
+      "source_feedback": [
+        "F28"
+      ],
+      "lint_issues": []
+    }
+  ],
+  "total_points": 9
+}

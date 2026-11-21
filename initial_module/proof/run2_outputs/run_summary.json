@@ -1,0 +1,107 @@
+{
+  "run_id": "run_20261122_195333",
+  "stage1": {
+    "feedback_items": 19,
+    "quarantined": 1,
+    "pii_masked": 0,
+    "usage_features": 6
+  },
+  "stage2": {
+    "themes": [
+      {
+        "id": 1,
+        "name": "SSO Login Failure",
+        "priority": 8.0,
+        "usage_label": "URGENT_FIX",
+        "confidence": "HIGH"
+      },
+      {
+        "id": 2,
+        "name": "Revenue Dashboard Wrong Data",
+        "priority": 7.34,
+        "usage_label": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": 3,
+        "name": "PDF Export Slow Performance",
+        "priority": 7.04,
+        "usage_label": "REDESIGN_OR_CUT",
+        "confidence": "HIGH"
+      },
+      {
+        "id": 4,
+        "name": "Dark Mode Feature Request",
+        "priority": 4.76,
+        "usage_label": "LOW_PRIORITY_UNVERIFIED",
+        "confidence": "LOW"
+      }
+    ],
+    "noise": 2,
+    "ahp": {
+      "reach": 0.2,
+      "impact": 0.4,
+      "confidence": 0.2,
+      "effort": 0.2,
+      "cr": 0.0,
+      "consistent": true,
+      "focus": "balanced"
+    }
+  },
+  "stage3": [
+    {
+      "theme_id": 1,
+      "prd": "3_prd_1.md",
+      "grounding_ok": true,
+      "story_points": 10,
+      "precedent_alerts": [
+        "SSO Login Fails Frequently"
+      ]
+    },
+    {
+      "theme_id": 2,
+      "prd": "3_prd_2.md",
+      "grounding_ok": true,
+      "story_points": 9,
+      "precedent_alerts": [
+        "Revenue Numbers Display Incorrectly"
+      ]
+    },
+    {
+      "theme_id": 3,
+      "prd": "3_prd_3.md",
+      "grounding_ok": true,
+      "story_points": 9,
+      "precedent_alerts": []
+    },
+    {
+      "theme_id": 4,
+      "prd": "3_prd_4.md",
+      "grounding_ok": true,
+      "story_points": 10,
+      "precedent_alerts": []
+    }
+  ],
+  "stage4_decisions": {
+    "1": {
+      "decision": "APPROVED",
+      "reason": "Approved with --auto"
+    },
+    "2": {
+      "decision": "APPROVED",
+      "reason": "Approved with --auto"
+    },
+    "3": {
+      "decision": "APPROVED",
+      "reason": "Approved with --auto"
+    },
+    "4": {
+      "decision": "APPROVED",
+      "reason": "Approved with --auto"
+    }
+  },
+  "stage5": {
+    "published_epics": 4,
+    "decisions_remembered": 4
+  }
+}

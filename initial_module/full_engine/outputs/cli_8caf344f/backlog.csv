@@ -1,0 +1,10 @@
+rank,theme,mentions,distinct,usage_label,matched_feature,reach,impact,confidence,effort,rice,ahp_priority,keywords
+1,SSO Authentication Reliability Issues,20,20,URGENT_FIX,SSO Login,3.85,9.26,1.0,5.5,6.48,7.02,sso log login getting keeps sso login
+2,PDF Export Failure,38,37,URGENT_FIX,PDF & CSV Export,5.31,6.46,1.0,5.0,6.86,6.64,pdf pdf export monthly export blank report
+3,Inaccurate Dashboard Revenue Data,6,6,KEEP,Main Revenue Dashboard,2.11,8.96,0.91,4.5,3.82,6.52,match revenue dashboard totals dont totals source
+4,Dashboard Load Performance,16,13,URGENT_FIX,Main Revenue Dashboard,3.44,6.25,0.93,3.4,5.88,6.32,dashboard load loading seconds takes morning
+5,Mobile App Crashing on Dashboard,8,8,LOW_PRIORITY,Mobile App,2.43,6.57,0.93,3.0,4.95,6.25,app mobile mobile app crashes keeps crashing app crashes
+6,Stale Dashboard Data,5,5,LOW_PRIORITY_UNVERIFIED,,1.92,8.83,0.79,4.5,2.98,6.16,showing data dashboard stale dashboard showing week
+7,Mobile Layout Breakage,6,6,LOW_PRIORITY_UNVERIFIED,,2.11,6.66,0.84,3.0,3.93,6.0,layout mobile app text barely broke billing page
+8,Enhanced Report Filtering Options,12,12,REDESIGN_OR_CUT,Custom Report Builder,2.98,3.61,1.0,2.3,4.68,5.8,custom builder report builder report filter custom report
+9,Add Dark Mode Option,11,11,REDESIGN_OR_CUT,Dark Mode Theme,2.85,3.35,1.0,2.2,4.34,5.71,dark dark mode mode theme night option

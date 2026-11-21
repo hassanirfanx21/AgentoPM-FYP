@@ -1,0 +1,87 @@
+{
+  "epic": "Dark Mode Implementation",
+  "theme": "Dark Mode Feature Request",
+  "stories": [
+    {
+      "title": "Settings toggle for dark mode",
+      "as_a": "User",
+      "i_want": "to enable or disable dark mode from the Settings screen",
+      "so_that": "I can choose the visual theme that best fits my environment",
+      "acceptance_criteria": [
+        {
+          "given": "the user is on the Settings page",
+          "when": "they toggle the Dark Mode switch",
+          "then": "the UI immediately updates to the selected theme and the preference is saved"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 5,
+      "story_points": 2,
+      "source_feedback": [
+        "F117"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Persist dark mode preference",
+      "as_a": "Returning user",
+      "i_want": "my dark mode choice to be remembered",
+      "so_that": "I don\u2019t have to re\u2011configure it each time I log in",
+      "acceptance_criteria": [
+        {
+          "given": "the user has previously set a dark mode preference",
+          "when": "they log in on any device",
+          "then": "the application loads with the saved theme applied"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 6,
+      "story_points": 3,
+      "source_feedback": [
+        "F115"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Automatic OS\u2011based dark mode",
+      "as_a": "User",
+      "i_want": "the app to follow my operating system\u2019s dark mode setting",
+      "so_that": "my experience is consistent across apps",
+      "acceptance_criteria": [
+        {
+          "given": "the OS is set to dark mode",
+          "when": "the app launches",
+          "then": "the app starts in dark theme without user interaction"
+        },
+        {
+          "given": "the OS switches between light and dark mode while the app is running",
+          "when": "the OS theme changes",
+          "then": "the app updates its theme accordingly in real time"
+        }
+      ],
+      "rubric": {
+        "criteria": 3,
+        "unknowns": 2,
+        "dependencies": 2,
+        "new_tech": 2
+      },
+      "rubric_sum": 9,
+      "story_points": 5,
+      "source_feedback": [
+        "F116"
+      ],
+      "lint_issues": []
+    }
+  ],
+  "total_points": 10
+}

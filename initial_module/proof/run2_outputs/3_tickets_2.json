@@ -1,0 +1,109 @@
+{
+  "epic": "Fix Revenue Dashboard Data Accuracy",
+  "theme": "Revenue Dashboard Wrong Data",
+  "stories": [
+    {
+      "title": "Direct data feed from accounting system",
+      "as_a": "Finance analyst",
+      "i_want": "the dashboard to retrieve revenue numbers directly from the accounting database",
+      "so_that": "the displayed totals are guaranteed to be the same as the source records",
+      "acceptance_criteria": [
+        {
+          "given": "the accounting system contains validated revenue data for the current month",
+          "when": "the dashboard loads",
+          "then": "the revenue total shown equals the sum of the accounting records"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 6,
+      "story_points": 3,
+      "source_feedback": [
+        "F112",
+        "F113"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Detect and alert on large revenue discrepancies",
+      "as_a": "Finance manager",
+      "i_want": "an automated alert when dashboard revenue differs from accounting by more than $1,000",
+      "so_that": "we can investigate and correct data issues promptly",
+      "acceptance_criteria": [
+        {
+          "given": "the dashboard revenue total differs from the accounting total by over $1,000",
+          "when": "the daily data refresh completes",
+          "then": "an email alert is sent to the finance team"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 5,
+      "story_points": 2,
+      "source_feedback": [
+        "F114"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Validate daily data refresh",
+      "as_a": "Product operations engineer",
+      "i_want": "the dashboard to refresh revenue data at least once per day",
+      "so_that": "users always see up\u2011to\u2011date numbers",
+      "acceptance_criteria": [
+        {
+          "given": "the scheduled refresh job runs",
+          "when": "it completes successfully",
+          "then": "the dashboard shows the latest revenue total from the accounting source"
+        }
+      ],
+      "rubric": {
+        "criteria": 1,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 4,
+      "story_points": 1,
+      "source_feedback": [
+        "F111"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Cross\u2011check dashboard totals against Revenue Report",
+      "as_a": "Data analyst",
+      "i_want": "an automated comparison between dashboard totals and the monthly Revenue Report of 8,000 events",
+      "so_that": "any mismatch can be flagged before users see it",
+      "acceptance_criteria": [
+        {
+          "given": "the monthly Revenue Report is generated",
+          "when": "the dashboard total is calculated",
+          "then": "the system logs a mismatch if the totals differ"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 2,
+        "dependencies": 2,
+        "new_tech": 1
+      },
+      "rubric_sum": 7,
+      "story_points": 3,
+      "source_feedback": [
+        "F112",
+        "F113"
+      ],
+      "lint_issues": []
+    }
+  ],
+  "total_points": 9
+}

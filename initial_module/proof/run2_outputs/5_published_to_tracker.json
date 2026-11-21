@@ -1,0 +1,191 @@
+[
+  {
+    "issue_type": "Epic",
+    "summary": "Stabilize SSO authentication flow to prevent login failures and improve user experience.",
+    "labels": [
+      "agentopm",
+      "URGENT_FIX"
+    ],
+    "description": "Theme: SSO Login Failure. PRD: 3_prd_1.md",
+    "stories": [
+      {
+        "issue_type": "Story",
+        "summary": "First\u2011try SSO success",
+        "description": "As a end user, I want my SSO login to succeed on the first attempt, so that I can access the application without repeated retries.",
+        "story_points": 3,
+        "source_feedback": [
+          "F108",
+          "F110"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Clear error messaging",
+        "description": "As a support engineer, I want specific error messages for SSO failures, so that I can quickly diagnose and guide users.",
+        "story_points": 1,
+        "source_feedback": [
+          "F109",
+          "F107"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Automated retry on transient SSO failures",
+        "description": "As a system, I want to automatically retry a failed SSO request once, so that users experience a seamless login without manual retries.",
+        "story_points": 5,
+        "source_feedback": [
+          "F106",
+          "F108"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Diagnostic logging for SSO failures",
+        "description": "As a devops engineer, I want detailed logs for each SSO failure event, so that we can analyze patterns and root causes.",
+        "story_points": 1,
+        "source_feedback": [
+          "F106",
+          "F107"
+        ]
+      }
+    ]
+  },
+  {
+    "issue_type": "Epic",
+    "summary": "Fix Revenue Dashboard Data Accuracy",
+    "labels": [
+      "agentopm",
+      "KEEP"
+    ],
+    "description": "Theme: Revenue Dashboard Wrong Data. PRD: 3_prd_2.md",
+    "stories": [
+      {
+        "issue_type": "Story",
+        "summary": "Direct data feed from accounting system",
+        "description": "As a Finance analyst, I want the dashboard to retrieve revenue numbers directly from the accounting database, so that the displayed totals are guaranteed to be the same as the source records.",
+        "story_points": 3,
+        "source_feedback": [
+          "F112",
+          "F113"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Detect and alert on large revenue discrepancies",
+        "description": "As a Finance manager, I want an automated alert when dashboard revenue differs from accounting by more than $1,000, so that we can investigate and correct data issues promptly.",
+        "story_points": 2,
+        "source_feedback": [
+          "F114"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Validate daily data refresh",
+        "description": "As a Product operations engineer, I want the dashboard to refresh revenue data at least once per day, so that users always see up\u2011to\u2011date numbers.",
+        "story_points": 1,
+        "source_feedback": [
+          "F111"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Cross\u2011check dashboard totals against Revenue Report",
+        "description": "As a Data analyst, I want an automated comparison between dashboard totals and the monthly Revenue Report of 8,000 events, so that any mismatch can be flagged before users see it.",
+        "story_points": 3,
+        "source_feedback": [
+          "F112",
+          "F113"
+        ]
+      }
+    ]
+  },
+  {
+    "issue_type": "Epic",
+    "summary": "Improve PDF Export Performance",
+    "labels": [
+      "agentopm",
+      "REDESIGN_OR_CUT"
+    ],
+    "description": "Theme: PDF Export Slow Performance. PRD: 3_prd_3.md",
+    "stories": [
+      {
+        "issue_type": "Story",
+        "summary": "Accelerate PDF generation for small reports",
+        "description": "As a user generating a small report, I want the PDF to be ready quickly, so that I can download and share the report without waiting minutes.",
+        "story_points": 2,
+        "source_feedback": [
+          "F101",
+          "F102"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Maintain acceptable performance for large reports",
+        "description": "As a user exporting a large report, I want the PDF to finish within a reasonable time, so that my workflow is not blocked by long waits.",
+        "story_points": 3,
+        "source_feedback": [
+          "F102",
+          "F105"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Provide real\u2011time progress feedback",
+        "description": "As a user waiting for a PDF export, I want to see a progress indicator, so that I know the export is ongoing and can estimate remaining time.",
+        "story_points": 2,
+        "source_feedback": [
+          "F103",
+          "F104"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Instrument export latency monitoring",
+        "description": "As a product manager, I want to capture start\u2011to\u2011finish times for each PDF export, so that we can track performance trends and verify improvements.",
+        "story_points": 2,
+        "source_feedback": [
+          "F104",
+          "F105"
+        ]
+      }
+    ]
+  },
+  {
+    "issue_type": "Epic",
+    "summary": "Dark Mode Implementation",
+    "labels": [
+      "agentopm",
+      "LOW_PRIORITY_UNVERIFIED"
+    ],
+    "description": "Theme: Dark Mode Feature Request. PRD: 3_prd_4.md",
+    "stories": [
+      {
+        "issue_type": "Story",
+        "summary": "Settings toggle for dark mode",
+        "description": "As a User, I want to enable or disable dark mode from the Settings screen, so that I can choose the visual theme that best fits my environment.",
+        "story_points": 2,
+        "source_feedback": [
+          "F117"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Persist dark mode preference",
+        "description": "As a Returning user, I want my dark mode choice to be remembered, so that I don\u2019t have to re\u2011configure it each time I log in.",
+        "story_points": 3,
+        "source_feedback": [
+          "F115"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Automatic OS\u2011based dark mode",
+        "description": "As a User, I want the app to follow my operating system\u2019s dark mode setting, so that my experience is consistent across apps.",
+        "story_points": 5,
+        "source_feedback": [
+          "F116"
+        ]
+      }
+    ]
+  }
+]

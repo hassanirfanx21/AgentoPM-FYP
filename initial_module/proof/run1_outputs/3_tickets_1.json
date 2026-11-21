@@ -1,0 +1,112 @@
+{
+  "epic": "PDF Export Reliability",
+  "theme": "PDF Export Crashes/Error",
+  "stories": [
+    {
+      "title": "Handle large dashboards without timeout",
+      "as_a": "Power user generating large dashboards",
+      "i_want": "the PDF export to finish without hanging or timing out",
+      "so_that": "I can download the report for meetings",
+      "acceptance_criteria": [
+        {
+          "given": "a dashboard with more than 5,000 visual elements",
+          "when": "the user clicks the Export to PDF button",
+          "then": "the export completes within 30 seconds and returns a valid PDF file"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 5,
+      "story_points": 2,
+      "source_feedback": [
+        "F5",
+        "F7"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Provide clear error messaging for export failures",
+      "as_a": "Finance analyst",
+      "i_want": "to see a specific error message when PDF export fails",
+      "so_that": "I can understand why the download did not succeed",
+      "acceptance_criteria": [
+        {
+          "given": "the export service returns an error code 500",
+          "when": "the export process ends",
+          "then": "the UI displays a message: \"PDF export failed due to server error (500). Please try again or contact support.\""
+        }
+      ],
+      "rubric": {
+        "criteria": 1,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 4,
+      "story_points": 1,
+      "source_feedback": [
+        "F5",
+        "F8"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Prevent blank PDF files on partial crashes",
+      "as_a": "Board member preparing a presentation",
+      "i_want": "the system to detect and abort a PDF export that would produce a blank file",
+      "so_that": "I receive a proper error instead of an unusable document",
+      "acceptance_criteria": [
+        {
+          "given": "the export process encounters a crash halfway through generation",
+          "when": "the crash is detected",
+          "then": "the export is cancelled and the user sees an error message indicating the export failed"
+        }
+      ],
+      "rubric": {
+        "criteria": 2,
+        "unknowns": 2,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 6,
+      "story_points": 3,
+      "source_feedback": [
+        "F7",
+        "F3"
+      ],
+      "lint_issues": []
+    },
+    {
+      "title": "Ensure PDF export works for recurring monthly reports",
+      "as_a": "Operations manager",
+      "i_want": "the PDF export to succeed consistently each month",
+      "so_that": "my monthly reports are always downloadable",
+      "acceptance_criteria": [
+        {
+          "given": "a standard monthly report generated on the first day of the month",
+          "when": "the user clicks Export to PDF",
+          "then": "the export completes successfully and the PDF file opens without errors"
+        }
+      ],
+      "rubric": {
+        "criteria": 1,
+        "unknowns": 1,
+        "dependencies": 1,
+        "new_tech": 1
+      },
+      "rubric_sum": 4,
+      "story_points": 1,
+      "source_feedback": [
+        "F1",
+        "F4",
+        "F6"
+      ],
+      "lint_issues": []
+    }
+  ],
+  "total_points": 7
+}

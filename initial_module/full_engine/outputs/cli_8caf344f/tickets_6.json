@@ -1,0 +1,134 @@
+{
+  "id": null,
+  "cluster_id": 6,
+  "prd_id": null,
+  "epic_summary": "Stabilize Mobile App Crash Issues",
+  "epic_description": "Update the React Native codebase, add defensive error handling for dashboard data loading, integrate client\u2011side crash reporting, and verify stability across login and dashboard flows.",
+  "epic_priority": "High",
+  "epic_labels": [
+    "mobile",
+    "frontend",
+    "backend"
+  ],
+  "source_feedback_ids": [
+    115,
+    112,
+    107,
+    113,
+    109,
+    103,
+    105,
+    111
+  ],
+  "stories": [
+    {
+      "summary": "Upgrade React Native to latest stable version",
+      "user_story": "As a mobile developer, I want to upgrade the React Native version, so that the app runs on a stable, supported runtime and reduces native crashes.",
+      "acceptance_criteria": [
+        "Given the current codebase, When the React Native version is upgraded and the app is built, Then the app launches without immediate crash on open.",
+        "Given the updated code, When a user performs the login flow, Then the app does not crash."
+      ],
+      "labels": [
+        "frontend",
+        "mobile",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        115,
+        112,
+        107,
+        113
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 2,
+      "system_dependencies": 2,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Upgrade touches the Mobile API Gateway client and Auth & SSO flow, requiring moderate refactoring and conditional paths.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Add defensive error handling for dashboard data loading",
+      "user_story": "As a mobile user, I want the dashboard to handle data load failures gracefully, so that the app does not crash when widgets load.",
+      "acceptance_criteria": [
+        "Given the dashboard tab, When data fetch fails for a widget, Then an error placeholder is shown instead of a crash.",
+        "Given the revenue widget, When memory usage spikes, Then the widget degrades gracefully without terminating the app."
+      ],
+      "labels": [
+        "frontend",
+        "mobile",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        103,
+        105,
+        111
+      ],
+      "ac_complexity": 3,
+      "technical_unknowns": 2,
+      "system_dependencies": 2,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Adds defensive error handling in the Dashboard Service and its data source Analytics Engine, demanding complex state management.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Integrate Sentry crash reporting into mobile client",
+      "user_story": "As a product engineer, I want automated crash reporting, so that we can capture stack traces and prioritize fixes.",
+      "acceptance_criteria": [
+        "Given a crash event, When it occurs, Then a Sentry event is logged with stack trace and device information.",
+        "Given a test crash trigger, When executed, Then the event appears in the Sentry dashboard."
+      ],
+      "labels": [
+        "frontend",
+        "monitoring",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        115,
+        109
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 2,
+      "system_dependencies": 1,
+      "unfamiliar_tech": 2,
+      "rubric_reasoning": "Integrates the Sentry SDK into the React Native mobile client, a new library affecting only the mobile client module.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Execute regression testing for login and dashboard flows",
+      "user_story": "As a QA engineer, I want comprehensive regression tests, so that we verify the app no longer crashes after changes.",
+      "acceptance_criteria": [
+        "Given the updated app, When running automated login tests, Then no crash occurs and login succeeds.",
+        "Given the dashboard navigation, When opening each widget, Then no crash occurs and data displays correctly."
+      ],
+      "labels": [
+        "qa",
+        "testing",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        109,
+        103,
+        105,
+        111
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 1,
+      "system_dependencies": 2,
+      "unfamiliar_tech": 2,
+      "rubric_reasoning": "Implements regression tests for login and dashboard flows across Auth & SSO and Dashboard Service, introducing a new testing framework.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    }
+  ]
+}

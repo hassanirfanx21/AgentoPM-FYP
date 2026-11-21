@@ -1,0 +1,7 @@
+rank,theme,mentions,problem_type,usage_feature,usage_events,usage_label,reach,impact,confidence,effort,priority,keywords
+1,PDF Export Crashes/Error,8,broken feature,PDF Export,4200,REDESIGN_OR_CUT,10.0,8,0.95,5,8.1,export; pdf; pdf export; error
+2,SSO Login Fails Frequently,7,login failure,SSO Login,9200,URGENT_FIX,8.8,9,0.89,6,7.94,sso; login; sso login; login fails
+3,Mobile App Crashes on Use,6,crash,Mobile App,2100,LOW_PRIORITY,7.5,9,0.85,6,7.6,mobile; app; mobile app; crashes
+4,Dashboard Loads Extremely Slowly,7,slow performance,Dashboard,15000,URGENT_FIX,8.8,6,0.92,5,7.0,slow; load; dashboard; takes
+5,Revenue Numbers Display Incorrectly,4,wrong data,Revenue Report,8000,KEEP,5.0,8,0.76,5,6.72,revenue; wrong; numbers; shows
+6,Add Dark Mode Theme,5,feature request,,,LOW_PRIORITY_UNVERIFIED,6.2,3,0.57,3,4.98,dark; mode; dark mode; theme

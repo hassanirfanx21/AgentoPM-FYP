@@ -1,0 +1,101 @@
+   log:   Conflict detection failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m0w4kdmne5hbtec53mh7bmsp` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198735, Requested 6177. Please try again in 35m21.984s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+
+──────────────────────────────────────────────────────────────────────────────
+ AgentoPM initial module | run cli_8caf344f | workspace 'demo_workspace'
+──────────────────────────────────────────────────────────────────────────────
+   model: openai/gpt-oss-120b | storage: local sandbox (.state/) | no external publishing
+   input: D:\NUST SEMESTERS STUFF\FYP Agento PM\tests\sample_data\large_realistic_feedback.csv
+   input: D:\NUST SEMESTERS STUFF\FYP Agento PM\tests\sample_data\large_realistic_usage.csv
+   input: D:\NUST SEMESTERS STUFF\FYP Agento PM\tests\sample_data\sample_hld.md
+
+   Running Stages 1-3 (reading files, finding themes, writing PRDs and stories)...
+
+──────────────────────────────────────────────────────────────────────────────
+ STAGE 1  Ingestion
+──────────────────────────────────────────────────────────────────────────────
+   feedback items 135 | usage features 9 | documents 1 | architecture context: yes
+
+──────────────────────────────────────────────────────────────────────────────
+ STAGE 2  Analysis: ranked backlog
+──────────────────────────────────────────────────────────────────────────────
+   135 items -> 9 themes, 13 noise | AHP focus 'balanced' (R 0.25 I 0.30 C 0.22 E 0.22)
+    #  theme                                  ment usage label               R    I    C    E  prio
+    1  SSO Authentication Reliability Issues    20 URGENT_FIX              3.9  9.3 1.00  5.5  7.02
+    2  PDF Export Failure                       38 URGENT_FIX              5.3  6.5 1.00  5.0  6.64
+    3  Inaccurate Dashboard Revenue Data         6 KEEP                    2.1  9.0 0.91  4.5  6.52
+    4  Dashboard Load Performance               16 URGENT_FIX              3.4  6.2 0.93  3.4  6.32
+    5  Mobile App Crashing on Dashboard          8 LOW_PRIORITY            2.4  6.6 0.93  3.0  6.25
+    6  Stale Dashboard Data                      5 LOW_PRIORITY_UNVERIFIE  1.9  8.8 0.79  4.5  6.16
+    7  Mobile Layout Breakage                    6 LOW_PRIORITY_UNVERIFIE  2.1  6.7 0.84  3.0  6.00
+    8  Enhanced Report Filtering Options        12 REDESIGN_OR_CUT         3.0  3.6 1.00  2.3  5.80
+    9  Add Dark Mode Option                     11 REDESIGN_OR_CUT         2.9  3.4 1.00  2.2  5.71
+
+──────────────────────────────────────────────────────────────────────────────
+ STAGE 3  Synthesis: PRDs, stories, story points, conflicts
+──────────────────────────────────────────────────────────────────────────────
+
+   [1] SSO Authentication Reliability Issues  (priority 7.02)
+       Confidence Ledger: HIGH (1.00), 20 mentions, 15 verified quotes, cites feedback rows [63, 61, 60, 58, 47, 53]
+       Epic: Improve SSO Authentication Reliability
+         - Add retry and exponential back‑off for SAML assertion validation  [3 pts]
+         - Implement configurable session timeout and refresh‑token tolerance  [5 pts]
+         - Harden certificate validation and automate rotation  [5 pts]
+         - Map SAML response codes to user‑friendly error messages  [3 pts]
+         - Add admin audit log and self‑service session reset tool  [5 pts]
+       total story points: 21
+
+   [3] PDF Export Failure  (priority 6.64)
+       Confidence Ledger: HIGH (1.00), 38 mentions, 15 verified quotes, cites feedback rows [24, 29, 15, 22, 6, 14]
+       Epic: Stabilize and Accelerate PDF Export
+         - Migrate Export Service to headless‑Chromium rendering  [5 pts]
+         - Add retry and timeout handling to Export Service workers  [5 pts]
+         - Implement UI progress indicator and error feedback for PDF export  [3 pts]
+         - Optimize PDF generation performance for large reports  [5 pts]
+       total story points: 18
+
+   [7] Inaccurate Dashboard Revenue Data  (priority 6.52)
+       Confidence Ledger: HIGH (0.91), 6 mentions, 6 verified quotes, cites feedback rows [83, 85, 82, 90, 80, 87]
+       Epic: Improve Dashboard Data Accuracy and Visibility
+         - Display data‑freshness timestamp on each dashboard widget  [5 pts]
+         - Create hourly reconciliation job to compare materialized views with raw source data  [5 pts]
+         - Add validation layer with warning badge for out‑of‑range widget data  [5 pts]
+       total story points: 15
+
+   [2] Dashboard Load Performance  (priority 6.32)
+       Confidence Ledger: HIGH (0.93), 16 mentions, 14 verified quotes, cites feedback rows [69, 73, 79, 74, 67, 71]
+       Epic: Improve Dashboard Load Performance
+         - Pre-fetch widget data during user authentication  [5 pts]
+         - Parallelize backend widget API calls and aggregate results  [5 pts]
+         - Introduce Redis session cache for widget query results  [5 pts]
+         - Shift materialized-view refresh to pre-peak window  [5 pts]
+       total story points: 20
+
+   [6] Mobile App Crashing on Dashboard  (priority 6.25)
+       Confidence Ledger: HIGH (0.93), 8 mentions, 8 verified quotes, cites feedback rows [115, 112, 109, 107, 103, 105]
+       Epic: Stabilize Mobile App Crash Issues
+         - Upgrade React Native to latest stable version  [5 pts]
+         - Add defensive error handling for dashboard data loading  [5 pts]
+         - Integrate Sentry crash reporting into mobile client  [5 pts]
+         - Execute regression testing for login and dashboard flows  [5 pts]
+       total story points: 20
+
+   Conflict check: no conflicts
+
+   Stages 1-3 took 666s. Deliverables written to D:\NUST SEMESTERS STUFF\FYP Agento PM\initial_module\outputs\cli_8caf344f
+
+──────────────────────────────────────────────────────────────────────────────
+ STAGE 4  Human review gate (the graph is paused here)
+──────────────────────────────────────────────────────────────────────────────
+   paused before: ['stage4_review']  <- nothing is published until you decide
+   For each theme type a = approve, r = reject, d = defer.
+   [1] SSO Authentication Reliability Issues  (a/r/d):    [3] PDF Export Failure  (a/r/d):    [7] Inaccurate Dashboard Revenue Data  (a/r/d):        reason for rejecting (saved to institutional memory):    [2] Dashboard Load Performance  (a/r/d):    [6] Mobile App Crashing on Dashboard  (a/r/d): 
+──────────────────────────────────────────────────────────────────────────────
+ STAGE 5  Output
+──────────────────────────────────────────────────────────────────────────────
+   status: saved_offline
+   reason: No external integrations configured for project. Deliverables saved in database.
+   Jira / Notion / Slack: not connected in this sandbox, so approved work is kept in
+   institutional memory and in the output folder. The web app publishes with real credentials.
+
+   Done. Summary: D:\NUST SEMESTERS STUFF\FYP Agento PM\initial_module\outputs\cli_8caf344f\run_summary.json
+   Run the same command again: themes you just decided on will carry a PRECEDENT ENGINE alert.

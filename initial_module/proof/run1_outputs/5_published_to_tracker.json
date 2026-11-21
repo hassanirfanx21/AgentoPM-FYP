@@ -1,0 +1,154 @@
+[
+  {
+    "issue_type": "Epic",
+    "summary": "PDF Export Reliability",
+    "labels": [
+      "agentopm",
+      "REDESIGN_OR_CUT"
+    ],
+    "description": "Theme: PDF Export Crashes/Error. PRD: 3_prd_1.md",
+    "stories": [
+      {
+        "issue_type": "Story",
+        "summary": "Handle large dashboards without timeout",
+        "description": "As a Power user generating large dashboards, I want the PDF export to finish without hanging or timing out, so that I can download the report for meetings.",
+        "story_points": 2,
+        "source_feedback": [
+          "F5",
+          "F7"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Provide clear error messaging for export failures",
+        "description": "As a Finance analyst, I want to see a specific error message when PDF export fails, so that I can understand why the download did not succeed.",
+        "story_points": 1,
+        "source_feedback": [
+          "F5",
+          "F8"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Prevent blank PDF files on partial crashes",
+        "description": "As a Board member preparing a presentation, I want the system to detect and abort a PDF export that would produce a blank file, so that I receive a proper error instead of an unusable document.",
+        "story_points": 3,
+        "source_feedback": [
+          "F7",
+          "F3"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Ensure PDF export works for recurring monthly reports",
+        "description": "As a Operations manager, I want the PDF export to succeed consistently each month, so that my monthly reports are always downloadable.",
+        "story_points": 1,
+        "source_feedback": [
+          "F1",
+          "F4",
+          "F6"
+        ]
+      }
+    ]
+  },
+  {
+    "issue_type": "Epic",
+    "summary": "SSO Reliability and Session Management",
+    "labels": [
+      "agentopm",
+      "URGENT_FIX"
+    ],
+    "description": "Theme: SSO Login Fails Frequently. PRD: 3_prd_2.md",
+    "stories": [
+      {
+        "issue_type": "Story",
+        "summary": "Extend SSO session timeout",
+        "description": "As a user, I want my SSO session to stay active for the full workday, so that I am not logged out after a few minutes and can continue working uninterrupted.",
+        "story_points": 3,
+        "source_feedback": [
+          "F15",
+          "F13"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Handle morning login surge",
+        "description": "As a user, I want SAML/Okta authentication to succeed on first attempt each morning, so that I can start my workday without repeated login prompts.",
+        "story_points": 3,
+        "source_feedback": [
+          "F11",
+          "F9"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Provide clear error messaging for SSO failures",
+        "description": "As a support engineer, I want specific error codes and messages when SSO login fails, so that I can quickly diagnose whether the issue is session expiration, token mismatch, or IdP connectivity.",
+        "story_points": 1,
+        "source_feedback": [
+          "F13",
+          "F10"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Log detailed SSO failure events",
+        "description": "As a operations team, I want automatic logging of SSO failure details, so that we can monitor, alert, and investigate issues within minutes.",
+        "story_points": 2,
+        "source_feedback": [
+          "F12",
+          "F14"
+        ]
+      }
+    ]
+  },
+  {
+    "issue_type": "Epic",
+    "summary": "Mobile App Crash Stabilization",
+    "labels": [
+      "agentopm",
+      "LOW_PRIORITY"
+    ],
+    "description": "Theme: Mobile App Crashes on Use. PRD: 3_prd_3.md",
+    "stories": [
+      {
+        "issue_type": "Story",
+        "summary": "Prevent crash on app launch and login",
+        "description": "As a mobile user, I want the app to open and stay active after I log in, so that I can start using the product without interruption.",
+        "story_points": 2,
+        "source_feedback": [
+          "F25"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Stabilize dashboard navigation and scrolling",
+        "description": "As a mobile user, I want to open and scroll the dashboard without the app crashing, so that I can view my data and insights on the go.",
+        "story_points": 2,
+        "source_feedback": [
+          "F23",
+          "F26"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Ensure reports tab stability",
+        "description": "As a mobile user, I want to switch to the reports tab without the app crashing, so that I can access detailed reports reliably.",
+        "story_points": 2,
+        "source_feedback": [
+          "F27",
+          "F24"
+        ]
+      },
+      {
+        "issue_type": "Story",
+        "summary": "Verify stability after latest update",
+        "description": "As a QA engineer, I want to run regression tests on the updated app version, so that we can confirm that the recent update no longer causes crashes.",
+        "story_points": 3,
+        "source_feedback": [
+          "F28"
+        ]
+      }
+    ]
+  }
+]

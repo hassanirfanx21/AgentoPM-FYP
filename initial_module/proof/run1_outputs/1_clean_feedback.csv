@@ -1,0 +1,41 @@
+id,source,text
+F1,app_store,PDF export fails every time I try to download the monthly report
+F2,support_ticket,Exporting to PDF just spins forever and then shows an error
+F3,survey,The PDF export button does nothing on large reports
+F4,app_store,Cannot export my report as PDF anymore. It worked last month
+F5,support_ticket,PDF download fails with export error code 500 on big dashboards
+F6,survey,I need the PDF export to work for my board meeting tomorrow. It keeps failing
+F7,app_store,Export to PDF crashes halfway and I get a blank file
+F8,support_ticket,Our finance team cannot export invoices to PDF. Please fix the export
+F9,support_ticket,SSO login keeps failing with our Okta account
+F10,app_store,Single sign-on login does not work. I get redirected back to the login page
+F11,survey,SSO login fails every morning and I have to log in again
+F12,support_ticket,Our team cannot log in with SSO since the last update. Email me at [EMAIL_PROTECTED]
+F13,app_store,Login with SSO says invalid session and kicks me out
+F14,support_ticket,SSO login broken for the whole company. Call me on [PHONE_PROTECTED]
+F15,survey,SSO keeps logging me out after a few minutes and login fails again
+F16,app_store,The dashboard is so slow to load. It takes over a minute
+F17,survey,Dashboard loading is painfully slow every morning
+F18,support_ticket,Main dashboard takes forever to load the charts
+F19,app_store,Why is the dashboard so slow? Charts load one by one very slowly
+F20,survey,Dashboard performance is terrible. Slow to load with many widgets
+F21,support_ticket,Loading the analytics dashboard is extremely slow for our team
+F22,app_store,Dashboard takes ages to load on Monday mornings
+F23,app_store,The mobile app crashes as soon as I open the dashboard
+F24,app_store,App crashes on my Android phone when I open reports
+F25,support_ticket,Mobile app crashes after login on iPhone
+F26,app_store,The app keeps crashing when I scroll the dashboard on mobile
+F27,survey,Mobile app crash every time I switch to the reports tab
+F28,app_store,Constant crashes in the mobile app since the update
+F29,survey,Please add a dark mode option. The white screen hurts my eyes at night
+F30,app_store,Would love a dark mode theme for the app
+F31,survey,Dark mode please. Working late with this bright theme is hard
+F32,app_store,Add dark theme support like other apps have
+F33,survey,A dark mode setting would be really nice
+F34,support_ticket,Revenue numbers on the dashboard are wrong. They do not match our invoices
+F35,survey,The revenue total shown is incorrect compared to the finance report
+F36,support_ticket,Dashboard revenue figures are wrong for last quarter
+F37,app_store,Revenue chart shows wrong numbers. My card [CARD_PROTECTED] was charged once but it shows twice
+F38,survey,Love the new colours on the landing page
+F39,app_store,Great app overall. Thanks to the team
+F40,survey,Can you add more emoji reactions in comments

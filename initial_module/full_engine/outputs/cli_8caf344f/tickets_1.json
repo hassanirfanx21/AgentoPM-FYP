@@ -1,0 +1,154 @@
+{
+  "id": null,
+  "cluster_id": 1,
+  "prd_id": null,
+  "epic_summary": "Improve SSO Authentication Reliability",
+  "epic_description": "Fix intermittent SSO failures, reduce session timeouts, harden certificate handling, surface clear error messages, and add admin audit and self\u2011service tools within the existing Auth & SSO Service.",
+  "epic_priority": "High",
+  "epic_labels": [
+    "backend",
+    "auth",
+    "reliability"
+  ],
+  "source_feedback_ids": [
+    63,
+    60,
+    57,
+    61,
+    55,
+    45,
+    44,
+    58
+  ],
+  "stories": [
+    {
+      "summary": "Add retry and exponential back\u2011off for SAML assertion validation",
+      "user_story": "As a backend engineer, I want automatic retry with back\u2011off for SAML assertion validation, so that transient IdP errors no longer cause login failures.",
+      "acceptance_criteria": [
+        "Given an SAML assertion validation request fails with a transient error, When the retry logic is triggered, Then the request is retried up to three times with exponential back\u2011off.",
+        "Given all retries are exhausted, When the validation still fails, Then a detailed error is logged and the user receives a friendly failure message."
+      ],
+      "labels": [
+        "backend",
+        "points:3"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        63,
+        60,
+        57
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 1,
+      "system_dependencies": 1,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Adds retry logic to the Auth & SSO Service\u2019s SAML validation, a standard pattern with modest conditional flow.",
+      "story_points": 3,
+      "derived_days": 1.5,
+      "time_estimate": "3 Story Points (Est. 1.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Implement configurable session timeout and refresh\u2011token tolerance",
+      "user_story": "As a product owner, I want configurable SSO session timeouts with clock\u2011skew tolerant refresh tokens, so that users stay logged in without frequent re\u2011authentication.",
+      "acceptance_criteria": [
+        "Given a user session is nearing expiration, When the refresh\u2011token endpoint is called, Then the session is extended if the token is still valid within the configured skew tolerance.",
+        "Given an admin updates the session timeout setting, When a new session is created, Then it respects the updated timeout value."
+      ],
+      "labels": [
+        "backend",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        61,
+        55
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 2,
+      "system_dependencies": 1,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Modifies session handling in the Auth & SSO Service to use configurable timeouts and skew tolerance, requiring moderate refactoring.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Harden certificate validation and automate rotation",
+      "user_story": "As a security engineer, I want automated certificate validation and rotation for SSO, so that expired or mismatched certificates no longer cause login errors.",
+      "acceptance_criteria": [
+        "Given a certificate is approaching expiration, When the rotation job runs, Then a new certificate is provisioned and the old one is retired without service interruption.",
+        "Given an incoming SAML response contains an invalid certificate, When validation occurs, Then the request is rejected with a logged security event."
+      ],
+      "labels": [
+        "backend",
+        "security",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        45,
+        44
+      ],
+      "ac_complexity": 3,
+      "technical_unknowns": 2,
+      "system_dependencies": 2,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Implements automated certificate rotation via a Celery background job and updates Auth & SSO Service validation, involving complex state handling across two modules.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Map SAML response codes to user\u2011friendly error messages",
+      "user_story": "As a support analyst, I want clear error messages derived from SAML response codes, so that users see actionable information instead of blank screens.",
+      "acceptance_criteria": [
+        "Given a SAML response contains an error code, When the response is processed, Then the system displays a specific, user\u2011friendly message describing the issue.",
+        "Given an unknown error code is received, When processing occurs, Then a generic fallback message is shown and the incident is logged."
+      ],
+      "labels": [
+        "frontend",
+        "backend",
+        "points:3"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        44,
+        58
+      ],
+      "ac_complexity": 1,
+      "technical_unknowns": 1,
+      "system_dependencies": 1,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Maps SAML error codes to friendly messages within the Auth & SSO Service, a simple lookup change.",
+      "story_points": 3,
+      "derived_days": 1.5,
+      "time_estimate": "3 Story Points (Est. 1.5 days @ 0.5d/pt)"
+    },
+    {
+      "summary": "Add admin audit log and self\u2011service session reset tool",
+      "user_story": "As an IT admin, I want an audit log and a self\u2011service session reset UI, so that I can investigate SSO issues and unlock users without manual intervention.",
+      "acceptance_criteria": [
+        "Given an SSO event occurs, When it is recorded, Then it appears in an admin\u2011only audit log with timestamp, user ID, and event type.",
+        "Given a user is locked out, When the admin uses the session reset tool, Then the user's session is terminated and a new login can be initiated immediately."
+      ],
+      "labels": [
+        "frontend",
+        "backend",
+        "admin",
+        "points:5"
+      ],
+      "dependency_notes": "",
+      "source_feedback_ids": [
+        58
+      ],
+      "ac_complexity": 2,
+      "technical_unknowns": 2,
+      "system_dependencies": 1,
+      "unfamiliar_tech": 1,
+      "rubric_reasoning": "Adds audit logging and a session\u2011reset endpoint to the Auth & SSO Service, requiring moderate changes to logging and session management.",
+      "story_points": 5,
+      "derived_days": 2.5,
+      "time_estimate": "5 Story Points (Est. 2.5 days @ 0.5d/pt)"
+    }
+  ]
+}

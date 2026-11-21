@@ -1,0 +1,71 @@
+{
+  "run_id": "cli_8caf344f",
+  "workspace": "demo_workspace",
+  "inputs": [
+    "D:\\NUST SEMESTERS STUFF\\FYP Agento PM\\tests\\sample_data\\large_realistic_feedback.csv",
+    "D:\\NUST SEMESTERS STUFF\\FYP Agento PM\\tests\\sample_data\\large_realistic_usage.csv",
+    "D:\\NUST SEMESTERS STUFF\\FYP Agento PM\\tests\\sample_data\\sample_hld.md"
+  ],
+  "model": "openai/gpt-oss-120b",
+  "seconds_stages_1_3": 666.3,
+  "decisions": {
+    "decision": "approved",
+    "decisions": {
+      "1": "APPROVED",
+      "3": "APPROVED",
+      "7": "REJECTED",
+      "2": "DEFERRED",
+      "6": "APPROVED"
+    },
+    "rejected_reasons": {
+      "7": "Already fixed in release 4.2, waiting for rollout"
+    }
+  },
+  "stage5": {
+    "status": "saved_offline",
+    "reason": "No external integrations configured for project. Deliverables saved in database.",
+    "jira_results": [],
+    "notion_results": [],
+    "notification_sent": false,
+    "integrations": {
+      "jira": {
+        "connected": false,
+        "status": "unconnected",
+        "count": 0,
+        "epic_keys": [],
+        "message": "Jira is not connected for this workspace. User stories remain safely saved in the database only."
+      },
+      "notion": {
+        "connected": false,
+        "status": "unconnected",
+        "count": 0,
+        "urls": [],
+        "message": "Notion is not connected for this workspace. PRDs remain safely saved in the database only."
+      },
+      "slack": {
+        "connected": false,
+        "status": "unconnected",
+        "message": "Slack is not configured for this workspace. Completion broadcast skipped."
+      }
+    }
+  },
+  "files": [
+    "backlog.csv",
+    "prd_1.md",
+    "prd_3.md",
+    "prd_7.md",
+    "prd_2.md",
+    "prd_6.md",
+    "tickets_1.json",
+    "tickets_3.json",
+    "tickets_7.json",
+    "tickets_2.json",
+    "tickets_6.json",
+    "whybuild_1.md",
+    "whybuild_3.md",
+    "whybuild_7.md",
+    "whybuild_2.md",
+    "whybuild_6.md",
+    "conflicts.md"
+  ]
+}
