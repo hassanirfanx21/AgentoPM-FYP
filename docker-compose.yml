@@ -1,0 +1,64 @@
+# ============================================================
+# AgentoPM — Docker Compose
+# ============================================================
+# Starts PostgreSQL for structured data storage.
+# Run: docker-compose up -d
+# Stop: docker-compose down
+# ============================================================
+
+services:
+  # PostgreSQL — stores feedback items, clusters, PRDs, tickets
+  postgres:
+    image: postgres:16-alpine
+    container_name: agentopm_postgres
+    environment:
+      POSTGRES_USER: agentopm
+      POSTGRES_PASSWORD: agentopm_pass
+      POSTGRES_DB: agentopm_db
+    ports:
+      - "127.0.0.1:5432:5432"  # host-only: never expose the database to the network
+    volumes:
+      - postgres_data:/var/lib/postgresql/data   # Persist data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentopm"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI Backend Service
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agentopm_backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env                   # secrets stay on the host (never baked into the image)
+    environment:
+      - DATABASE_URL=postgresql://agentopm:agentopm_pass@postgres:5432/agentopm_db
+      - CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+    volumes:
+      - ./data:/app/data       # SQLite fallback, checkpoints, uploads, vectors survive restarts
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Next.js Frontend Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        BACKEND_URL: http://backend:8000   # the browser talks to /api/backend; Next proxies it here
+    container_name: agentopm_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:               # Named volume for data persistence
