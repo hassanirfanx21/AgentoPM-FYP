@@ -1,0 +1,23 @@
+Interview Transcript — User Research Session #3
+Date: July 18, 2026
+Participant: Sarah (Enterprise Customer, 2+ years)
+
+Interviewer: Thanks for joining us today, Sarah. Can you walk me through your typical daily workflow with our product?
+
+Sarah: Sure. I usually start by checking the dashboard first thing in the morning. The problem is, since we scaled up to about 8,000 records, the dashboard has become painfully slow. I'm talking 30 to 45 seconds just to see the main view. That's a huge productivity killer.
+
+Interviewer: That sounds frustrating. How does that compare to when you first started using the product?
+
+Sarah: Night and day difference. When we had maybe 500 records, it loaded instantly. Like, under 2 seconds. Now with enterprise-level data, it feels like the system wasn't built for us. I've actually started checking email instead while I wait for the dashboard to load, which tells you something.
+
+Interviewer: What about the export functionality? I know that's been a topic of discussion.
+
+Sarah: Oh, the export situation is terrible right now. CSV export works fine — no complaints there. But PDF export has been completely broken for about six weeks now. I click the button, see the spinner for a minute, and then it just fails with no error message. No explanation. For my job, I need to send PDF reports to stakeholders who don't have access to our system. Without PDF export, I'm literally taking screenshots and pasting them into PowerPoint. It's embarrassing.
+
+Interviewer: That's clearly a critical workflow for you. Anything else that's been particularly painful?
+
+Sarah: The notification system needs a complete overhaul. I get probably 20 emails a day from your product. There's no granularity in the notification settings — it's either everything or nothing. I want to get notified about critical items only, but instead I'm drowning in noise. Half my team has just muted all notifications, which means they miss actually important updates.
+
+Interviewer: If you could wave a magic wand and fix one thing, what would it be?
+
+Sarah: Honestly, the export. I can live with a slow dashboard if I have to. But not being able to export PDFs is actively blocking my work. Second priority would be the notification system — that's more of a quality-of-life thing but it affects the whole team's adoption of the product.

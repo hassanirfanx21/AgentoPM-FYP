@@ -1,0 +1,54 @@
+{
+ "Compatibility and Device Issues": [
+  "Device Incompatibility",
+  "Connection Failures",
+  "Crashes and Freezes",
+  "Sign-in Issues",
+  "Feature Limitations",
+  "Syncing Problems",
+  "Platform Exclusivity",
+  "other"
+ ],
+ "Functionality and Features": [
+  "Crashes and Freezes",
+  "Missing or Removed Features",
+  "Connectivity and Sync Issues",
+  "Buggy Tracking Data",
+  "Poor User Interface",
+  "Payment and Subscription Issues",
+  "Performance and Lag",
+  "Device Compatibility Problems",
+  "other"
+ ],
+ "Performance and Stability": [
+  "App Crashes",
+  "Freezing and Lag",
+  "Streaming Buffering",
+  "Connection Failures",
+  "Feature Malfunctions",
+  "Slow Performance",
+  "other"
+ ],
+ "Security and Privacy Concerns": [
+  "Unauthorized Account Access",
+  "Malicious Software Allegations",
+  "Data Privacy Violations",
+  "Unwanted Spam Communications",
+  "Insecure Login Mechanisms",
+  "Unexplained App Installation",
+  "Suspicious Behavioral Anomalies",
+  "Lack of Data Deletion",
+  "other"
+ ],
+ "User Interface and UX": [
+  "Pricing and Paywalls",
+  "Syncing and Connectivity",
+  "Crashes and Stability",
+  "Confusing Navigation",
+  "Data Accuracy Issues",
+  "Intrusive Advertising",
+  "Feature Removals",
+  "Device Compatibility",
+  "other"
+ ]
+}

@@ -1,0 +1,31 @@
+user_email,feedback_type,body,created_at
+alice@example.com,complaint,"The export button doesn't work at all on Chrome. I click it and nothing happens. Very frustrating.",2026-07-15
+bob@example.com,complaint,"Export keeps failing when I try to download my report as PDF. Gets stuck at 90% every time.",2026-07-16
+carol@example.com,feature_request,"Would love to be able to filter reports by custom date ranges. Currently can only see last 7/30/90 days.",2026-07-14
+dave@example.com,complaint,"Loading dashboard takes forever when I have more than 500 items. Sometimes 30+ seconds.",2026-07-17
+eve@example.com,complaint,"The export functionality is completely broken. I need to export data for my quarterly review and can't.",2026-07-18
+frank@example.com,feature_request,"Please add dark mode. Staring at the white screen all day hurts my eyes.",2026-07-13
+grace@example.com,complaint,"Notifications are way too aggressive. I get 15+ emails a day from your app. There's no way to control frequency.",2026-07-15
+hank@example.com,complaint,"Search is basically useless for anything beyond exact matches. If I misspell one letter, zero results.",2026-07-16
+irene@example.com,complaint,"Dashboard performance is terrible. I have a large dataset and it takes 45 seconds to load the main view.",2026-07-17
+jack@example.com,complaint,"Export to CSV works but export to PDF has been broken for weeks. Critical for my monthly reports.",2026-07-18
+kelly@example.com,feature_request,"Need ability to set custom notification preferences. I only want alerts for high-priority items.",2026-07-14
+leo@example.com,complaint,"The search function can't handle special characters. Searching for 'Q&A' returns nothing.",2026-07-15
+maria@example.com,complaint,"Exporting large datasets (1000+ rows) always times out. Have to manually copy-paste data.",2026-07-16
+nick@example.com,complaint,"Mobile app is basically unusable. Buttons are too small, text overlaps, and it crashes frequently.",2026-07-17
+olivia@example.com,feature_request,"Custom date range filter would save me so much time. I need to compare specific periods for analysis.",2026-07-13
+paul@example.com,complaint,"Dashboard loads in 2 seconds for small accounts but 40+ seconds for enterprise accounts. Not scalable.",2026-07-18
+quinn@example.com,complaint,"Notification settings don't persist. I turn off email notifications but they come back after every update.",2026-07-15
+rachel@example.com,complaint,"Search doesn't work with partial matches. I have to type the EXACT full title to find anything.",2026-07-16
+sam@example.com,complaint,"The export feature used to work perfectly but broke after last month's update. Please fix urgently.",2026-07-17
+tina@example.com,feature_request,"Would be great to have fuzzy search that handles typos and partial matches.",2026-07-14
+uma@example.com,complaint,"I can't export anything. Click the button, spinner appears, then just disappears. No file downloaded.",2026-07-18
+victor@example.com,complaint,"Performance degradation is real. When we first started using the app it was fast. Now with more data it's painful.",2026-07-15
+wendy@example.com,feature_request,"API access would be amazing. We want to integrate your data into our internal BI tools.",2026-07-16
+xander@example.com,complaint,"Mobile experience is awful. Had to switch to desktop just to complete basic tasks.",2026-07-17
+yara@example.com,complaint,"Getting duplicate notifications. Same alert shows up 3-4 times across email and in-app.",2026-07-13
+zach@example.com,complaint,"Export PDF feature has been broken for over a month now. This used to work fine. What happened?",2026-07-18
+amy@example.com,feature_request,"Please add the ability to schedule automated reports. I need weekly exports sent to my team.",2026-07-15
+ben@example.com,complaint,"Dashboard timeout issue — enterprise clients with 10k+ records can't even load the dashboard.",2026-07-16
+clara@example.com,complaint,"Search relevance is poor. Even when I find results, they're not ranked by relevance at all.",2026-07-17
+derek@example.com,complaint,"Notification fatigue is real. I'm getting 20+ notifications a day. Had to mute the entire app.",2026-07-14

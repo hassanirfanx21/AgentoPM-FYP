@@ -1,0 +1,6 @@
+{
+  "hash": "0d6d5d3b7b96bdfc",
+  "frozen_at": "2026-11-22T01:14:02",
+  "git_commit": "d16df29",
+  "note": "Any change to config, prompts or component code invalidates this lock."
+}

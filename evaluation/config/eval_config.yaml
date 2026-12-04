@@ -1,0 +1,70 @@
+# AgentoPM evaluation: frozen settings.
+# Anything here (and in targets.yaml, prompts and component code) is covered by FREEZE.lock.
+# Change it only while tuning on the DEV split; after `run_all.py freeze` the EVAL split refuses to run
+# if any of it has changed.
+
+data:
+  labelled_file: data/raw/annotatted_Reviews.csv      # source: nekdil566/Dataset-of-User-Reviews-... (CC BY 4.0)
+  text_columns: [Headings, Base_Reviews]              # text = title + ". " + body
+  min_chars: 15                                       # drop empty / one-word reviews
+  near_duplicate_cosine: 0.97                         # embedding near-duplicate removal BEFORE splitting
+  split_seed: 42
+  dev_fraction: 0.70
+  stratify_by: category
+  excluded_from_clustering: ["Customer Support and Responsiveness"]
+
+embeddings:
+  model: all-MiniLM-L6-v2                             # same model AgentoPM uses
+  cache_dir: results/runs/_embedding_cache
+
+statistics:
+  bootstrap_resamples: 10000
+  confidence_level: 0.95
+  clustering_seeds: [1, 2, 3, 4, 5]
+  generation_repeats: 3
+
+models:
+  generator_note: "AgentoPM + generation baselines use the project's configured Groq model (settings.GROQ_MODEL)."
+  judge_model: qwen/qwen3.8-27b                # a DIFFERENT model family from the generator, on purpose
+  temperature_generation: 0.2          # as in the first evaluation
+  temperature_judge: 0.0
+  llm_cache_dir: results/runs/_llm_cache              # identical prompt -> identical answer (reproducible, saves quota)
+
+components:
+  c1_clustering_category:
+    n_clusters_for_kmeans_lda: matched                # same k as AgentoPM finds (plus a fixed k=5 run)
+    fixed_k: 5
+    max_items: 4000                                   # cap per run (BERTopic is slow); None = all
+    taxonomy:                                         # PM-style area list for the INFORMATIONAL taxonomy-guided variant
+      - {name: "Functionality and Features", definition: "missing, broken or limited features; the app does not do what the user wants"}
+      - {name: "Performance and Stability", definition: "crashes, freezes, slowness, battery drain, loading and connection problems"}
+      - {name: "User Interface and UX", definition: "layout, design, navigation, readability, ads or controls that are hard to use"}
+      - {name: "Compatibility and Device Issues", definition: "works only on some devices, OS versions or platforms; display or hardware compatibility"}
+      - {name: "Security and Privacy Concerns", definition: "permissions, data collection, privacy, security, scams or fraud"}
+  c2_clustering_subtheme:
+    min_eval_reviews_per_subtheme: 15
+    sample_size_dev: 200
+    sample_size_eval: 100
+    kappa_proceed_threshold: 0.60
+  c3_prd_faithfulness:
+    repeats_dev: 1                                     # repeats per group on dev (eval uses repeats_eval)
+    repeats_eval: 1
+    n_groups: 10                                       # as in the first evaluation (it ran 10 groups)
+    max_feedback_per_group: 40
+    scored_sections: ["Problem Statement", "Goals", "User Stories"]   # evidence sections (primary)
+  c4_story_quality:
+    n_stories_per_system: 20
+    pass_rule: "at_least_2_of_3_raters"
+  c5_story_points:
+    dataset: deepse                                   # real human estimates (Choetkiertikul et al. 2018), 16 open-source projects
+    dev_projects: 10                                  # the rest are held out and scored once, after the freeze
+    issues_per_project: 60                            # dev (map fit)
+    issues_per_project_eval: 30                       # held-out projects
+    batch_size: 8
+    fibonacci: [1, 2, 3, 5, 8, 13, 21]
+    random_simulations: 1000
+  c6_precedent_memory:
+    n_pairs: 60
+    primary_pairs: v1                                 # original 60 pairs (annotation/v1_archive); the 150-pair sheet is secondary
+    candidate_cosine_band: [0.55, 0.90]               # hard pairs only
+    agentopm_vector_gate: 0.65                        # same gate the product uses

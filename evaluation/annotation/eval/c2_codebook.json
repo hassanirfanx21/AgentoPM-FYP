@@ -1,0 +1,54 @@
+{
+ "Compatibility and Device Issues": [
+  "Device Incompatibility",
+  "App Crashes and Freezes",
+  "Subscription and Pricing Issues",
+  "Streaming and Playback Failures",
+  "Feature Limitations and Bugs",
+  "Account and Login Errors",
+  "other"
+ ],
+ "Functionality and Features": [
+  "Crashing and Freezing",
+  "Inaccurate Tracking Data",
+  "Paywall and Pricing",
+  "Syncing and Connectivity",
+  "Interface and Usability",
+  "Missing or Broken Features",
+  "Customer Support Issues",
+  "Device Compatibility",
+  "other"
+ ],
+ "Performance and Stability": [
+  "App Crashes",
+  "Freezing and Lag",
+  "Streaming Quality Issues",
+  "Call Connectivity Failures",
+  "Data Inaccuracy",
+  "Slow Loading Times",
+  "Interface Unresponsiveness",
+  "other"
+ ],
+ "Security and Privacy Concerns": [
+  "Unauthorized Account Access",
+  "Excessive Permission Requests",
+  "Data Recording Concerns",
+  "Security Feature Friction",
+  "False Threat Detection",
+  "Account Reset Issues",
+  "Security App Conflicts",
+  "Spam Blocking Issues",
+  "other"
+ ],
+ "User Interface and UX": [
+  "Confusing Navigation",
+  "Cluttered Layout",
+  "Intrusive Ads",
+  "Sync Failures",
+  "Performance Lag",
+  "Setup Complexity",
+  "Missing Features",
+  "Inaccurate Data",
+  "other"
+ ]
+}

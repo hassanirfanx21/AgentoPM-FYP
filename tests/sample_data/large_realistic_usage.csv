@@ -1,0 +1,10 @@
+feature_id,feature_name,usage_count,category
+pdf_csv_export,PDF & CSV Export,6800,export
+login_sso,SSO Login,9200,auth
+dashboard_core,Main Revenue Dashboard,8400,dashboard
+custom_report_builder,Custom Report Builder,1200,reporting
+mobile_app,Mobile App,2100,mobile
+dark_mode,Dark Mode Theme,300,ui
+alerts_engine,Automated Alerts,7100,alerting
+team_performance_widget,Team Performance Widget,5300,dashboard
+legacy_api_v1,Legacy API v1,150,integration

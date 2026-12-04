@@ -1,0 +1,79 @@
+# Pre-registered targets (frozen with FREEZE.lock). One rule per metric.
+# kind:  diff_ge  -> (AgentoPM - decisive baseline) >= value
+#        diff_gt  -> (AgentoPM - decisive baseline) >  value
+#        abs_ge   -> AgentoPM value >= value        (absolute target, no baseline)
+#        abs_gt   -> AgentoPM value >  value
+# "decisive baseline" = the BEST baseline for that metric (the hardest one to beat).
+
+c1_ari:
+  component: "1. Clustering - category level"
+  metric: ARI
+  explained: "Agreement with the dataset's category labels; 0 = chance, 1 = perfect"
+  question: "Do reviews about the same kind of problem end up in the same group?"
+  kind: diff_ge
+  value: 0.03
+  text: "at least +0.03 above the best baseline"
+c1_vmeasure:
+  component: "1. Clustering - category level"
+  metric: V-measure
+  explained: "Balance of purity and completeness of the groups; 0 = chance, 1 = perfect"
+  question: "Do reviews about the same kind of problem end up in the same group?"
+  kind: diff_ge
+  value: 0.03
+  text: "at least +0.03 above the best baseline"
+c2_ari:
+  component: "2. Clustering - sub-theme level"
+  metric: ARI
+  explained: "Agreement with the team's hand-labelled sub-themes; 0 = chance, 1 = perfect"
+  question: "Does it tell apart related-but-different complaints (e.g. 'export crashes' vs 'export is slow')?"
+  kind: diff_ge
+  value: 0.05
+  text: "at least +0.05 above BERTopic without disambiguation"
+c3_faithfulness:
+  component: "3. PRD generation"
+  metric: "RAGAS faithfulness"
+  explained: "Share of statements in the PRD that the customer feedback actually supports (0-1)"
+  question: "Does the PRD stick to what customers really said?"
+  kind: diff_ge
+  value: 0.05
+  text: "at least +0.05 above a single plain LLM prompt"
+c4_qus:
+  component: "4. Tickets / user stories"
+  metric: "% of QUS criteria passed"
+  explained: "Share of the Quality User Story checklist that a story satisfies (0-100)"
+  question: "Are the stories well written?"
+  kind: diff_ge
+  value: 5.0
+  text: "at least +5 points above LLM stories made without AgentoPM"
+c5_sa:
+  component: "5. Story points"
+  metric: "Standardized Accuracy"
+  explained: "How much better than random guessing the estimates are; 0 = no better than a guess"
+  question: "Are the story-point estimates better than guessing?"
+  kind: abs_gt
+  value: 0.0
+  text: "greater than 0"
+c5_within1:
+  component: "5. Story points"
+  metric: "% within 1 Fibonacci step"
+  explained: "Share of estimates that are at most one planning-poker step away from the team's median"
+  question: "Are the estimates close to what the team would estimate?"
+  kind: abs_ge
+  value: 70.0
+  text: "at least 70%"
+c5_vs_llm:
+  component: "5. Story points"
+  metric: "Standardized Accuracy (vs LLM without rubric)"
+  explained: "Does using the scoring rubric beat asking the AI for a number directly?"
+  question: "Does the rubric help?"
+  kind: diff_gt
+  value: 0.0
+  text: "better than the LLM without the rubric"
+c6_precision:
+  component: "6. Precedent memory"
+  metric: "Precision at the same recall"
+  explained: "When it says 'seen before', how often is it right, at equal coverage of true repeats"
+  question: "Does the memory avoid false 'we decided this before' alarms?"
+  kind: diff_ge
+  value: 0.10
+  text: "at least +0.10 above fixed-threshold cosine similarity"

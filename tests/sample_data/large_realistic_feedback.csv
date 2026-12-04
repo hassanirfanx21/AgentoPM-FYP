@@ -1,0 +1,136 @@
+User Feedback,Email Address,Date
+"PDF export crashes every time I try to download the monthly report.",sarah.kim@brightwave.com,2026-06-02
+"the export button just spins forever, nothing downloads. tried 3 times today",mo.chen@datalynx.io,2026-06-03
+"Report download times out after ~2 min, get a blank pdf",priya.r@nimbusclient.co,2026-06-04
+"cant export csv or pdf from the revenue dashboard, both fail",jt.walsh@brightwave.com,2026-06-05
+"Export fails silently, no error message, just nothing happens",a.osei@marlowgroup.com,2026-06-06
+"Every time I export our ops dashboard it crashes the whole tab",d.ferreira@fernhill.biz,2026-06-08
+"PDF export has been broken for our team since last week, big blocker",k.nakamura@coastalridge.com,2026-06-09
+"Tried exporting on Chrome and Safari, both give the same crash",t.oyelaran@param.io,2026-06-10
+"Export to PDF gives a 500 error page instead of downloading",r.singh@brixdata.com,2026-06-11
+"csv export downloads a corrupted file, can't open it in excel",l.martins@haloworks.co,2026-06-12
+"We rely on the weekly export for our exec meeting and it's been down 4 days now",b.hendricks@tundrafin.com,2026-06-13
+"Export crashes specifically on the revenue widget, other widgets seem ok",c.wozniak@greenpeaklabs.com,2026-06-15
+"PDF generation just hangs at 'Preparing your report...' forever",m.abara@orbitmetrics.io,2026-06-16
+"getting a blank white page when I try to export the monthly summary",s.delgado@vantaged.co,2026-06-17
+"Export button greyed out half the time, other times it crashes",n.petrov@kestrelops.com,2026-06-18
+"This is the third time this month our export has completely failed",f.laurent@driftlane.com,2026-06-19
+"PDF export error: 'failed to render document', no further detail",j.oduya@harborstack.io,2026-06-20
+"Whole app freezes for like a minute when I hit export then nothing happens",e.vance@mintridge.co,2026-06-22
+"csv export cuts off after row 200 even though we have way more data",h.baptiste@ledgerpoint.com,2026-06-23
+"export keeps failing on large date ranges, works fine on small ones",w.thorne@cobaltreach.io,2026-06-24
+"Our finance team can't get their monthly PDF, export just spins",g.iyer@brightwave.com,2026-06-25
+"Downloaded pdf is completely blank, zero data on any page",p.michaud@datalynx.io,2026-06-27
+"Export crashed again today, had to refresh and lost my dashboard filters too",y.tanaka@nimbusclient.co,2026-06-28
+"getting 'export failed, please try again' on literally every attempt",o.mensah@marlowgroup.com,2026-06-29
+"PDF export is completely unusable right now, please fix asap",v.kowalski@fernhill.biz,2026-07-01
+"export to csv throws a javascript error in console, file never downloads",sarah.kim@brightwave.com,2026-07-03
+"Third week in a row I've had to manually screenshot the dashboard instead of exporting",mo.chen@datalynx.io,2026-07-05
+"Export just stopped working overnight, no changes on our end",priya.r@nimbusclient.co,2026-07-06
+"Export works but takes 5+ minutes for a normal report, way too slow",jt.walsh@brightwave.com,2026-06-05
+"PDF export is painfully slow, I usually just give up and screenshot instead",a.osei@marlowgroup.com,2026-06-09
+"csv export for our ops dashboard takes forever, like 4-5 minutes every time",d.ferreira@fernhill.biz,2026-06-12
+"Export eventually finishes but only after a long wait, feels broken",k.nakamura@coastalridge.com,2026-06-14
+"Would be great if export was faster, right now it's a 3-4 min wait",t.oyelaran@param.io,2026-06-17
+"Export isn't crashing for us but the wait time is brutal on bigger reports",r.singh@brixdata.com,2026-06-19
+"Takes way too long to generate the pdf, over 5 mins on our biggest dashboard",l.martins@haloworks.co,2026-06-21
+"export speed has gotten noticeably worse over the past month",b.hendricks@tundrafin.com,2026-06-24
+"Not a crash but export is just really really slow lately",c.wozniak@greenpeaklabs.com,2026-06-26
+"PDF takes 6 minutes to generate for our monthly report, used to be under a minute",m.abara@orbitmetrics.io,2026-06-29
+"Slow export is killing our workflow, we need the report quickly for meetings",s.delgado@vantaged.co,2026-07-02
+"Export finishes eventually but the long wait makes me think it's frozen",n.petrov@kestrelops.com,2026-07-04
+"csv export on large date ranges just takes forever, 5+ minutes",f.laurent@driftlane.com,2026-07-07
+"Export speed is really bad on the revenue dashboard specifically",j.oduya@harborstack.io,2026-07-09
+"It works, just unacceptably slow, please optimize export performance",e.vance@mintridge.co,2026-07-11
+"Waiting several minutes for an export shouldn't be normal in 2026",h.baptiste@ledgerpoint.com,2026-07-13
+"Can't log in via our company SSO, get stuck on a blank loading screen",w.thorne@cobaltreach.io,2026-06-03
+"SSO login keeps failing with 'authentication error', locked out of the platform",g.iyer@brightwave.com,2026-06-05
+"Getting logged out randomly throughout the day, have to SSO back in constantly",p.michaud@datalynx.io,2026-06-07
+"Our whole team couldn't log in this morning, SSO was down for like an hour",y.tanaka@nimbusclient.co,2026-06-09
+"Login via Okta just spins and eventually times out",o.mensah@marlowgroup.com,2026-06-11
+"SSO redirect loop, keeps bouncing between our IdP and Nimbus without logging in",v.kowalski@fernhill.biz,2026-06-13
+"Getting an SSO certificate error when trying to log in",sarah.kim@brightwave.com,2026-06-15
+"Login page just hangs on 'Redirecting to your identity provider...'",mo.chen@datalynx.io,2026-06-17
+"Had to have IT manually reset my session, SSO wasn't recognizing me",priya.r@nimbusclient.co,2026-06-19
+"New employees can't complete SSO setup, stuck at the same error every time",jt.walsh@brightwave.com,2026-06-21
+"SSO login worked yesterday, completely broken today, nothing changed on our end",a.osei@marlowgroup.com,2026-06-23
+"Getting logged out every 10-15 minutes, extremely disruptive",d.ferreira@fernhill.biz,2026-06-25
+"Authentication keeps failing intermittently, sometimes works sometimes doesn't",k.nakamura@coastalridge.com,2026-06-27
+"SSO login error: 'invalid assertion', not sure what that means but I can't get in",t.oyelaran@param.io,2026-06-29
+"Half our team locked out this week due to SSO issues",r.singh@brixdata.com,2026-07-01
+"Login via SAML just fails silently, no error, just back to login page",l.martins@haloworks.co,2026-07-03
+"This is affecting our whole org, nobody can log in through SSO right now",b.hendricks@tundrafin.com,2026-07-05
+"SSO session expires way too fast, having to re-auth constantly is annoying",c.wozniak@greenpeaklabs.com,2026-07-07
+"Login keeps timing out specifically for users on VPN",m.abara@orbitmetrics.io,2026-07-09
+"SSO broken again, third time this month for our team",s.delgado@vantaged.co,2026-07-11
+"Getting an ambiguous 'something went wrong' on the SSO login screen",n.petrov@kestrelops.com,2026-07-13
+"Authentication via our identity provider fails about half the time",f.laurent@driftlane.com,2026-07-15
+"Main dashboard takes forever to load, sometimes 15-20 seconds",j.oduya@harborstack.io,2026-06-04
+"Dashboard is really sluggish lately, used to load instantly",e.vance@mintridge.co,2026-06-08
+"Loading the revenue dashboard takes way too long every morning",h.baptiste@ledgerpoint.com,2026-06-12
+"Dashboard performance has gotten noticeably worse over the past few weeks",w.thorne@cobaltreach.io,2026-06-16
+"Takes 10+ seconds just to see any data on the main dashboard",g.iyer@brightwave.com,2026-06-20
+"Dashboard widgets load one at a time really slowly, feels broken",p.michaud@datalynx.io,2026-06-24
+"Our biggest dashboard with lots of widgets basically times out loading",y.tanaka@nimbusclient.co,2026-06-27
+"Dashboard load times are painful, especially first thing in the morning",o.mensah@marlowgroup.com,2026-07-01
+"Please improve dashboard load speed, it's a daily frustration for my team",v.kowalski@fernhill.biz,2026-07-04
+"Dashboard used to load in a couple seconds, now it's 15+",sarah.kim@brightwave.com,2026-07-08
+"Slow dashboard loading is affecting our morning standup, we wait on it every day",mo.chen@datalynx.io,2026-07-11
+"Loading spinner on the dashboard just sits there for way too long",priya.r@nimbusclient.co,2026-07-14
+"Dashboard is noticeably slower since the last update",jt.walsh@brightwave.com,2026-07-17
+"Takes forever for widgets to populate, feels like the whole thing is lagging",a.osei@marlowgroup.com,2026-07-20
+"Revenue numbers on the dashboard don't match what's in our source system",d.ferreira@fernhill.biz,2026-06-06
+"Dashboard is showing data from last week, not updating with current numbers",k.nakamura@coastalridge.com,2026-06-10
+"Metrics on the ops dashboard look wrong compared to our internal spreadsheet",t.oyelaran@param.io,2026-06-14
+"Dashboard totals don't add up correctly, something's off with the calculation",r.singh@brixdata.com,2026-06-18
+"We caught the dashboard showing stale data from 3 days ago",l.martins@haloworks.co,2026-06-22
+"Numbers on the revenue widget are just wrong, doesn't match our actual revenue",b.hendricks@tundrafin.com,2026-06-26
+"Dashboard metrics seem to be several hours behind, not real-time like it says",c.wozniak@greenpeaklabs.com,2026-06-30
+"Found a discrepancy between dashboard totals and our raw exported data",m.abara@orbitmetrics.io,2026-07-03
+"This is concerning, we made a decision based on dashboard numbers that turned out stale",s.delgado@vantaged.co,2026-07-06
+"Dashboard data doesn't refresh properly, showing outdated figures all week",n.petrov@kestrelops.com,2026-07-10
+"Metrics displayed do not match source data, we've flagged this to our account manager",f.laurent@driftlane.com,2026-07-13
+"Custom Report Builder needs a way to group by region, currently impossible",j.oduya@harborstack.io,2026-06-05
+"Would love date range filters in the custom report builder, big gap right now",e.vance@mintridge.co,2026-06-09
+"Can't filter custom reports by team, have to export everything and filter manually",h.baptiste@ledgerpoint.com,2026-06-13
+"Report builder is missing basic filtering options that every competitor has",w.thorne@cobaltreach.io,2026-06-17
+"Really need the ability to save custom report filters as templates",g.iyer@brightwave.com,2026-06-21
+"Custom report builder can't group by month, only shows raw daily rows",p.michaud@datalynx.io,2026-06-25
+"No way to filter out test or internal accounts in the report builder, annoying",y.tanaka@nimbusclient.co,2026-06-29
+"Would be great to have multi-select filters in custom reports",o.mensah@marlowgroup.com,2026-07-03
+"Report builder needs grouping by product category, currently a manual workaround",v.kowalski@fernhill.biz,2026-07-07
+"Missing the ability to filter custom reports by custom date ranges beyond presets",sarah.kim@brightwave.com,2026-07-10
+"Custom report builder feels very basic compared to what we need for exec reporting",mo.chen@datalynx.io,2026-07-14
+"Please add saved filter presets to the report builder, huge time saver",priya.r@nimbusclient.co,2026-07-17
+"Mobile app crashes every time I open the dashboard tab",jt.walsh@brightwave.com,2026-06-07
+"Layout is completely broken on my iPhone, widgets overlap each other",a.osei@marlowgroup.com,2026-06-11
+"Mobile app force closes whenever I try to view a report",d.ferreira@fernhill.biz,2026-06-15
+"Can barely use the mobile app, text is cut off on smaller screens",k.nakamura@coastalridge.com,2026-06-19
+"App crashed 3 times today just trying to check our numbers on the go",t.oyelaran@param.io,2026-06-23
+"Mobile dashboard view is unusable, everything is squished together",r.singh@brixdata.com,2026-06-27
+"Android app keeps crashing on login, can't even get into the app",l.martins@haloworks.co,2026-07-01
+"Mobile experience is really rough, buttons are unresponsive half the time",b.hendricks@tundrafin.com,2026-07-05
+"App crashes specifically when trying to view the revenue widget on mobile",c.wozniak@greenpeaklabs.com,2026-07-09
+"Mobile app hasn't worked properly for us in weeks, keeps crashing on open",m.abara@orbitmetrics.io,2026-07-12
+"Tried checking the dashboard from my phone during travel, app just crashed",s.delgado@vantaged.co,2026-07-16
+"Mobile layout broke after the last update, everything is misaligned now",n.petrov@kestrelops.com,2026-07-19
+"App is basically unusable on mobile right now, crashes constantly",f.laurent@driftlane.com,2026-07-22
+"Would really love a dark mode option, staring at white dashboards all day is rough",j.oduya@harborstack.io,2026-06-10
+"Please add dark mode, it's 2026 and most tools have this by now",e.vance@mintridge.co,2026-06-18
+"Dark theme would be great for our late-night reporting sessions",h.baptiste@ledgerpoint.com,2026-06-26
+"Any plans for a dark mode? Would help a lot with eye strain",w.thorne@cobaltreach.io,2026-07-02
+"Dark mode request, several of us on the team would use this daily",g.iyer@brightwave.com,2026-07-08
+"Would be nice to have a night theme option in settings",p.michaud@datalynx.io,2026-07-15
+"Dark mode please, bright white dashboard is hard on the eyes at night",y.tanaka@nimbusclient.co,2026-07-21
+"Small ask but a dark theme toggle would be appreciated",o.mensah@marlowgroup.com,2026-07-27
+"Adding my vote for dark mode, would make late shifts easier",v.kowalski@fernhill.biz,2026-08-02
+"The onboarding email had a broken link to the help center",sarah.kim@brightwave.com,2026-06-04
+"Small typo in the settings page: 'Notifcations' should be 'Notifications'",mo.chen@datalynx.io,2026-06-16
+"Would be cool if you added a keyboard shortcut cheat sheet somewhere",priya.r@nimbusclient.co,2026-06-25
+"Support chat took a while to respond but they were helpful once they did",jt.walsh@brightwave.com,2026-07-02
+"Billing page layout looks a little off on ultrawide monitors",a.osei@marlowgroup.com,2026-07-09
+"Just wanted to say the new onboarding flow is much smoother than before",d.ferreira@fernhill.biz,2026-07-16
+"Slack integration notification formatting looks a bit cluttered",k.nakamura@coastalridge.com,2026-07-23
+"Would be nice to have a changelog page for new releases",t.oyelaran@param.io,2026-07-29
+"Tooltip text on the settings icon is cut off on smaller browser windows",r.singh@brixdata.com,2026-08-05
+"Overall really happy with the platform, just small polish items here and there",l.martins@haloworks.co,2026-08-10

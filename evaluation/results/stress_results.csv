@@ -1,0 +1,25 @@
+﻿run_id,run_date,area,scenario,what_we_did,metric,value,unit,target,meets_target,notes,config_hash
+stress-3ddbb3,2026-11-20,failure handling,S1 LLM outage,every LLM call returns HTTP 500,placeholder instead of invented stories,1,bool,1 (proposed),YES,,2d2a293730b78a4e*
+stress-3ddbb3,2026-11-20,failure handling,S2 rate limiting,40% of LLM calls return HTTP 429,successful generations,100.0,% of calls,>=80% (proposed),YES,bounded retries with backoff; the real Groq free tier is harsher,2d2a293730b78a4e*
+stress-3ddbb3,2026-11-20,failure handling,S3 malformed JSON,50% of replies are cut-off JSON,usable story output,30.0,% of calls,no crash; failures -> placeholder,YES,"failures are placeholders, never fabricated content",2d2a293730b78a4e*
+stress-3ddbb3,2026-11-20,load,S4 concurrency x4,12 parallel ticket generations,p95 latency,0.09,seconds,<5 s with fake LLM (proposed),YES,,2d2a293730b78a4e*
+stress-3ddbb3,2026-11-20,load,S4 concurrency x4,12 parallel ticket generations,errors,0,count,0,YES,throughput 51.3/s; p50 0.07s,2d2a293730b78a4e*
+stress-3ddbb3,2026-11-20,load,S4 concurrency x16,48 parallel ticket generations,p95 latency,0.37,seconds,<5 s with fake LLM (proposed),YES,,2d2a293730b78a4e*
+stress-3ddbb3,2026-11-20,load,S4 concurrency x16,48 parallel ticket generations,errors,0,count,0,YES,throughput 55.3/s; p50 0.24s,2d2a293730b78a4e*
+stress-3ddbb3,2026-11-20,input limits,S5 hostile CSV,"control chars, 200k-char cell, unclosed quote, injection text",no unhandled crash,1,bool,1 (proposed),YES,rejected cleanly: ParserError,2d2a293730b78a4e*
+stress-6378bd,2026-11-20,failure handling,S1 LLM outage,every LLM call returns HTTP 500,placeholder instead of invented stories,1,bool,1 (proposed),YES,,031d1bbd4c90a589
+stress-6378bd,2026-11-20,failure handling,S2 rate limiting,40% of LLM calls return HTTP 429,successful generations,100.0,% of calls,>=80% (proposed),YES,bounded retries with backoff; the real Groq free tier is harsher,031d1bbd4c90a589
+stress-6378bd,2026-11-20,failure handling,S3 malformed JSON,50% of replies are cut-off JSON,usable story output,30.0,% of calls,no crash; failures -> placeholder,YES,"failures are placeholders, never fabricated content",031d1bbd4c90a589
+stress-6378bd,2026-11-20,load,S4 concurrency x4,12 parallel ticket generations,p95 latency,0.04,seconds,<5 s with fake LLM (proposed),YES,,031d1bbd4c90a589
+stress-6378bd,2026-11-20,load,S4 concurrency x4,12 parallel ticket generations,errors,0,count,0,YES,throughput 110.6/s; p50 0.03s,031d1bbd4c90a589
+stress-6378bd,2026-11-20,load,S4 concurrency x16,48 parallel ticket generations,p95 latency,0.13,seconds,<5 s with fake LLM (proposed),YES,,031d1bbd4c90a589
+stress-6378bd,2026-11-20,load,S4 concurrency x16,48 parallel ticket generations,errors,0,count,0,YES,throughput 144.6/s; p50 0.09s,031d1bbd4c90a589
+stress-6378bd,2026-11-20,input limits,S5 hostile CSV,"control chars, 200k-char cell, unclosed quote, injection text",no unhandled crash,1,bool,1 (proposed),YES,rejected cleanly: ParserError,031d1bbd4c90a589
+stress-cb4040,2026-11-22,failure handling,S1 LLM outage,every LLM call returns HTTP 500,placeholder instead of invented stories,1,bool,1 (proposed),YES,,0d6d5d3b7b96bdfc
+stress-cb4040,2026-11-22,failure handling,S2 rate limiting,40% of LLM calls return HTTP 429,successful generations,100.0,% of calls,>=80% (proposed),YES,bounded retries with backoff; the real Groq free tier is harsher,0d6d5d3b7b96bdfc
+stress-cb4040,2026-11-22,failure handling,S3 malformed JSON,50% of replies are cut-off JSON,usable story output,50.0,% of calls,no crash; failures -> placeholder,YES,"failures are placeholders, never fabricated content",0d6d5d3b7b96bdfc
+stress-cb4040,2026-11-22,load,S4 concurrency x4,12 parallel ticket generations,p95 latency,0.14,seconds,<5 s with fake LLM (proposed),YES,,0d6d5d3b7b96bdfc
+stress-cb4040,2026-11-22,load,S4 concurrency x4,12 parallel ticket generations,errors,0,count,0,YES,throughput 31.2/s; p50 0.12s,0d6d5d3b7b96bdfc
+stress-cb4040,2026-11-22,load,S4 concurrency x16,48 parallel ticket generations,p95 latency,0.49,seconds,<5 s with fake LLM (proposed),YES,,0d6d5d3b7b96bdfc
+stress-cb4040,2026-11-22,load,S4 concurrency x16,48 parallel ticket generations,errors,0,count,0,YES,throughput 35.8/s; p50 0.41s,0d6d5d3b7b96bdfc
+stress-cb4040,2026-11-22,input limits,S5 hostile CSV,"control chars, 200k-char cell, unclosed quote, injection text",no unhandled crash,1,bool,1 (proposed),YES,rejected cleanly: ParserError,0d6d5d3b7b96bdfc
