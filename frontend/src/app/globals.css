@@ -1,0 +1,202 @@
+// ─── In plain words ────────────────────────────────────────────────────────────────────────────
+// WHAT: Global styles and design tokens.
+// WHY: One look for the whole app.
+// WORKS WITH: tailwind.config.js.
+// ───────────────────────────────────────────────────────────────────────────────────────────────
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Slightly larger root size: every rem-based Tailwind size scales up for readability (WCAG 1.4.4). */
+  html {
+    font-size: 106.25%;
+  }
+  body {
+    @apply bg-background text-slate-100 font-sans antialiased selection:bg-accent/30 selection:text-white;
+  }
+
+  /* Always-visible keyboard focus (WCAG 2.4.7 / 2.4.11) */
+  :focus-visible {
+    outline: 2px solid #A5B4FC;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* Inputs already have a border highlight, keep the outline too for keyboard users */
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline-offset: 0;
+  }
+
+  /* Respect the user's OS "reduce motion" setting (WCAG 2.3.3) */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Consistent controls (Nielsen #4). Min height 40px => comfortable touch / pointer targets. */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-lg text-sm font-semibold
+           border transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply bg-accent text-white border-accent/50 hover:bg-accent-hover; }
+  .btn-ghost   { @apply bg-slate-900 text-slate-200 border-border-strong hover:bg-slate-800 hover:text-white; }
+  .btn-danger  { @apply bg-rose-600 text-white border-rose-400/40 hover:bg-rose-700; }
+  .btn-sm      { @apply min-h-[34px] px-3 py-1.5 text-xs; }
+
+  .input {
+    @apply w-full min-h-[42px] bg-slate-950 border border-border-strong rounded-lg px-3 py-2 text-sm text-slate-100
+           placeholder:text-slate-500 focus:border-accent-light disabled:opacity-60;
+  }
+  .label { @apply block text-sm font-medium text-slate-200 mb-1; }
+  .hint  { @apply text-xs text-slate-400 mt-1; }
+  .card  { @apply bg-card border border-border rounded-xl; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0E14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E2430;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2C3444;
+}
+
+/* Callout Banner Styles */
+.callout-warning {
+  @apply bg-amber-500/10 border border-amber-500/30 text-amber-200 rounded-lg p-4 my-3 font-mono text-sm leading-relaxed;
+}
+
+.callout-important {
+  @apply bg-accent/10 border border-accent/30 text-indigo-200 rounded-lg p-4 my-3 font-mono text-sm leading-relaxed;
+}
+
+.callout-success {
+  @apply bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 rounded-lg p-4 my-3 font-mono text-sm leading-relaxed;
+}
+
+/* Markdown styling inside PRD text */
+.prose-dark {
+  @apply text-slate-300 text-sm leading-relaxed;
+}
+.prose-dark h1 {
+  @apply text-xl font-bold text-white mb-3 pb-2 border-b border-border;
+}
+.prose-dark h2 {
+  @apply text-lg font-semibold text-slate-100 mt-6 mb-2;
+}
+.prose-dark h3 {
+  @apply text-base font-medium text-slate-200 mt-4 mb-2;
+}
+.prose-dark ul {
+  @apply list-disc list-inside space-y-1 mb-4 text-slate-300;
+}
+.prose-dark code {
+  @apply bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded text-xs font-mono;
+}
+.prose-dark blockquote {
+  @apply border-l-2 border-slate-700 pl-3 italic text-slate-400 my-2;
+}
+
+/* ============================================================
+   Global Print Stylesheet (Clean PDF/Paper Export)
+   ============================================================ */
+@media print {
+  /* Isolate printable document: hides entire body chrome if #prd-printable-document is present */
+  body:has(#prd-printable-document) * {
+    visibility: hidden;
+  }
+  body:has(#prd-printable-document) #prd-printable-document,
+  body:has(#prd-printable-document) #prd-printable-document * {
+    visibility: visible;
+  }
+  body:has(#prd-printable-document) #prd-printable-document {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+  }
+
+  /* Hide all application chrome, navigation, headers, and action bars */
+  aside,
+  header,
+  nav,
+  .no-print,
+  button,
+  [role="tablist"],
+  .print-hidden {
+    display: none !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* Force background graphics off for clean text, or on only for borders */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Prevent page breaks inside critical blocks */
+  .print-avoid-break,
+  .print-card,
+  .print-block,
+  table,
+  tr,
+  blockquote {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .print-card,
+  .print-block {
+    border: 1px solid #ccc !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+
+  h1, h2, h3, h4 {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    color: #111827 !important;
+  }
+}
